@@ -1,0 +1,52 @@
+import os
+from pathlib import Path
+from dotenv import load_dotenv
+
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+load_dotenv(BASE_DIR / ".env")
+
+
+class Config:
+
+    APP_NAME = os.getenv("APP_NAME", "ResearchAI")
+
+    APP_VERSION = os.getenv("APP_VERSION", "1.0.0")
+
+    OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
+
+    LLM_MODEL = os.getenv(
+        "LLM_MODEL",
+        "openrouter/free"
+    )
+
+    EMBEDDING_MODEL = os.getenv(
+        "EMBEDDING_MODEL",
+        "all-MiniLM-L6-v2"
+    )
+
+    CHUNK_SIZE = int(os.getenv("CHUNK_SIZE", "500"))
+
+    CHUNK_OVERLAP = int(os.getenv("CHUNK_OVERLAP", "50"))
+
+    TOP_K = int(os.getenv("TOP_K", "5"))
+
+    DATA_DIR = BASE_DIR / "Data"
+
+    PDF_DIR = DATA_DIR / "pdfs"
+
+    VECTOR_STORE_DIR = DATA_DIR / "vector_store"
+
+    COLLECTION_NAME = os.getenv(
+        "COLLECTION_NAME",
+        "research_documents"
+    )
+
+    SCORE_THRESHOLD = float(
+        os.getenv("SCORE_THRESHOLD", "0.25")
+    )
+    MAX_FILE_SIZE = 20 * 1024 * 1024
+
+
+config = Config()

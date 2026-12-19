@@ -1,0 +1,23 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Dependencies and virtual environments
+node_modules/
+.venv/
+venv/
+**/venv/
+
+# Generated data and build output
+ai-service/Data/pdfs/
+ai-service/Data/vector_store/
+dist/
+build/
+coverage/
+__pycache__/
+*.py[cod]
+
+# Local files
+.DS_Store
+*.log
