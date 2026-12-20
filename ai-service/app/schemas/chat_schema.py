@@ -1,27 +1,89 @@
+import re
+
 from pydantic import (
     BaseModel,
     Field,
     field_validator
 )
 
-class ChatRequest(BaseModel):
-    question: str = Field(...,min_length=1,max_length=2000)
 
-    top_k: int = Field(default=5,ge=1,le=20)
+class ChatRequest(BaseModel):
+
+    question: str = Field(
+        ...,
+        min_length=1,
+        max_length=2000
+    )
+
+    user_id: str = Field(...)
+
+    document_ids: list[str] = Field(
+        ...,
+        min_length=1,
+        max_length=50
+    )
+
+    top_k: int = Field(
+        default=5,
+        ge=1,
+        le=20
+    )
 
     @field_validator("question")
     @classmethod
     def validate_question(cls, value):
+
         value = value.strip()
+
         if not value:
             raise ValueError(
                 "Question cannot be empty"
             )
+
         return value
 
+    @field_validator("user_id")
+    @classmethod
+    def validate_user_id(cls, value):
+
+        if not re.fullmatch(
+            r"[0-9a-fA-F]{24}",
+            value
+        ):
+            raise ValueError(
+                "Invalid user ID"
+            )
+
+        return value.lower()
+
+    @field_validator("document_ids")
+    @classmethod
+    def validate_document_ids(cls, value):
+
+        for document_id in value:
+
+            if not re.fullmatch(
+                r"[0-9a-fA-F]{24}",
+                document_id
+            ):
+                raise ValueError(
+                    "Invalid document ID"
+                )
+
+        return list(
+            dict.fromkeys(
+                document_id.lower()
+                for document_id in value
+            )
+        )
+
+
 class SourceResponse(BaseModel):
+
     citation_id: str
 
+    document_id: str
+    
     file_name: str | None = None
 
     page_number: int | None = None
@@ -32,6 +94,7 @@ class SourceResponse(BaseModel):
 
 
 class ChatResponse(BaseModel):
+
     question: str
 
     answer: str

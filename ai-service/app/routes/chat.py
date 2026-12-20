@@ -44,6 +44,8 @@ def chat(
 
             result = pipeline.ask(
                 query=payload.question,
+                user_id=payload.user_id,
+                document_ids=payload.document_ids,
                 top_k=payload.top_k
             )
 

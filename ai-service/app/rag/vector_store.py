@@ -138,3 +138,30 @@ class VectorStoreManager:
 
     def count(self):
         return self.collection.count()
+
+    def delete_document(
+        self,
+        user_id: str,
+        document_id: str
+    ):
+
+        if not user_id or not document_id:
+            raise ValueError(
+                "User ID and document ID are required"
+            )
+
+        where_filter = {
+            "$and": [
+                {"user_id": user_id},
+                {"document_id": document_id}
+            ]
+        }
+
+        self.collection.delete(
+            where=where_filter
+        )
+
+        return {
+            "status": "success",
+            "document_id": document_id
+        }

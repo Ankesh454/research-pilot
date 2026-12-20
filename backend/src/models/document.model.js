@@ -21,8 +21,19 @@ const documentSchema = new mongoose.Schema({
         required: true
     },
 
-    resourceType: { type: String, enum: ["raw"], default: "raw", required: true },
-    deliveryType: { type: String, enum: ["authenticated"], default: "authenticated", required: true },
+    resourceType: {
+        type: String,
+        enum: ["raw"],
+        default: "raw",
+        required: true
+    },
+
+    deliveryType: {
+        type: String,
+        enum: ["authenticated"],
+        default: "authenticated",
+        required: true
+    },
 
     storageProvider: {
         type: String,
@@ -73,8 +84,7 @@ const documentSchema = new mongoose.Schema({
 
     errorMessage: {
         type: String,
-        default: null,
-        maxlength: 500
+        default: null
     }
 
 }, {

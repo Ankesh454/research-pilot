@@ -9,7 +9,7 @@ const envSchema = z.object({
         .int()
         .min(1)
         .max(65535)
-        .default(5000),
+        .default(5001),
 
     NODE_ENV: z.enum([
         "development",
@@ -25,6 +25,8 @@ const envSchema = z.object({
         .int()
         .positive()
         .default(120000),
+
+    AI_SERVICE_API_KEY: z.string().min(1),
         
     MONGODB_URI: z.string()
         .min(1)

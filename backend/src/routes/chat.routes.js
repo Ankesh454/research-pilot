@@ -4,13 +4,8 @@ import {
     chat
 } from "../controllers/chat.controller.js";
 
-import {
-    validate
-} from "../middlewares/validate.middleware.js";
-
-import {
-    chatSchema
-} from "../validators/chat.validator.js";
+import ApiError from "../utils/ApiError.js";
+import { validateChat } from "../validators/chat.validator.js";
 import { authenticate } from "../middlewares/auth.middleware.js";
 
 const router = Router();
@@ -18,7 +13,12 @@ const router = Router();
 router.post(
     "/",
     authenticate,
-    validate(chatSchema),
+    (req, res, next) => {
+        const result = validateChat(req.body);
+        if (result.errors.length) return next(new ApiError(422, "Validation failed", result.errors));
+        req.body = result.value;
+        next();
+    },
     chat
 );
 

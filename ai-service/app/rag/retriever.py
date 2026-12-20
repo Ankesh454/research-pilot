@@ -16,12 +16,29 @@ class RAGRetriever:
     def retrieve(
         self,
         query: str,
+        user_id: str,
+        document_ids: list[str],
         top_k=config.TOP_K,
         score_threshold=config.SCORE_THRESHOLD
     ):
 
         if not query.strip():
             raise ValueError("Query cannot be empty")
+
+        if not isinstance(user_id, str) or not user_id.strip():
+            raise ValueError("User ID is required")
+
+        if not isinstance(document_ids, list):
+            raise ValueError("Document IDs must be a list")
+
+        if not document_ids:
+            return []
+
+        if any(
+            not isinstance(doc_id, str) or not doc_id.strip()
+            for doc_id in document_ids
+        ):
+            raise ValueError("Invalid document IDs")
 
         if top_k <= 0:
             raise ValueError("top_k must be positive")
@@ -34,6 +51,19 @@ class RAGRetriever:
 
         top_k = min(top_k, total_chunks)
 
+        where_filter = {
+            "$and": [
+                {
+                    "user_id": user_id
+                },
+                {
+                    "document_id": {
+                        "$in": document_ids
+                    }
+                }
+            ]
+        }
+
         query_embedding = (
             self.embedding_manager
             .generate_query_embedding(query)
@@ -45,6 +75,7 @@ class RAGRetriever:
                     query_embedding.tolist()
                 ],
                 n_results=top_k,
+                where=where_filter,
                 include=[
                     "documents",
                     "metadatas",

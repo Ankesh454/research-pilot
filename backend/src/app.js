@@ -14,7 +14,7 @@ import ApiError from "./utils/ApiError.js";
 import { errorHandler } from "./middlewares/error.middleware.js";
 
 import { csrfProtection } from "./middlewares/csrf.middleware.js";
-
+import conversationRoutes from "./routes/conversation.routes.js";
 
 const app = express();
 
@@ -63,6 +63,7 @@ app.use("/api", csrfProtection);
 app.use("/api/auth", authRoutes);
 app.use("/api/chat", chatRoutes);
 app.use("/api/documents", documentRoutes);
+app.use("/api/conversations", conversationRoutes);
 
 app.use((req, res, next) => {
 

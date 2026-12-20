@@ -36,10 +36,11 @@ const startServer = async () => {
 
         server.on("error", async (error) => {
 
-            console.error(
-                "Server error:",
-                error.code || error.name
-            );
+            console.error("Startup failed:", {
+                name: error.name,
+                code: error.code,
+                syscall: error.syscall
+            });
 
             await disconnectDB();
 

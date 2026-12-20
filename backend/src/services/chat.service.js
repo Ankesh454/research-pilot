@@ -7,6 +7,8 @@ import ApiError from "../utils/ApiError.js";
 
 export const askResearchQuestion = async (
     question,
+    userId,
+    documentIds,
     topK = 5
 ) => {
 
@@ -16,6 +18,8 @@ export const askResearchQuestion = async (
             "/api/chat",
             {
                 question: question,
+                user_id: userId,
+                document_ids: documentIds,
                 top_k: topK
             }
         );

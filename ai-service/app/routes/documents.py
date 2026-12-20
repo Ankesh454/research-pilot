@@ -1,8 +1,7 @@
-
 import logging
-import uuid
 import re
 from pathlib import Path
+from uuid import uuid4
 
 from fastapi import (
     APIRouter,
@@ -47,6 +46,7 @@ def upload_document(
     ),
     user_id: str = Form(...),
     document_id: str = Form(...)
+    
 ):
 
     file_path = None
@@ -67,7 +67,9 @@ def upload_document(
                 status_code=400,
                 detail="Invalid document ID"
             )
-        
+        user_id = user_id.lower()
+        document_id = document_id.lower()
+
         if not original_name.lower().endswith(".pdf"):
 
             raise HTTPException(
@@ -93,10 +95,8 @@ def upload_document(
                 detail="Invalid PDF file"
             )
 
-        document_id = str(uuid.uuid4())
-
         safe_filename = (
-            f"{document_id}.pdf"
+            f"{document_id}_{uuid4().hex}.pdf"
         )
 
         config.PDF_DIR.mkdir(
@@ -120,8 +120,6 @@ def upload_document(
             )
 
         if result["status"] != "success":
-
-            file_path.unlink(missing_ok=True)
 
             raise HTTPException(
                 status_code=422,
@@ -158,8 +156,17 @@ def upload_document(
         ) from error
 
     finally:
-
-        file.file.close()
+        try:
+            file.file.close()
+        finally:
+            if file_path is not None:
+                try:
+                    file_path.unlink(missing_ok=True)
+                except OSError as error:
+                    logger.error(
+                        "Temporary PDF cleanup failed: %s",
+                        type(error).__name__
+                    )
 
 
 @router.get(
@@ -189,3 +196,52 @@ def get_document_stats(
                 pipeline.embedding_manager.dimension
             )
         }
+
+@router.delete("/{document_id}")
+def delete_document(
+    document_id: str,
+    user_id: str,
+    request: Request,
+    pipeline: RAGPipeline = Depends(
+        get_rag_pipeline
+    )
+):
+
+    if not re.fullmatch(
+        r"[0-9a-fA-F]{24}",
+        document_id
+    ):
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid document ID"
+        )
+
+    if not re.fullmatch(
+        r"[0-9a-fA-F]{24}",
+        user_id
+    ):
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid user ID"
+        )
+
+    try:
+
+        with request.app.state.rag_lock:
+
+            return pipeline.vector_store.delete_document(
+                user_id=user_id.lower(),
+                document_id=document_id.lower()
+            )
+
+    except Exception as error:
+
+        logger.error(
+            "Vector deletion failed: %s",
+            type(error).__name__
+        )
+
+        raise HTTPException(
+            status_code=500,
+            detail="Vector deletion failed"
+        ) from error

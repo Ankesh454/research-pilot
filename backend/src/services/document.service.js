@@ -76,3 +76,62 @@ export const indexDocument = async (
         );
     }
 };
+
+export const deleteDocumentVectors = async (
+    userId,
+    documentId
+) => {
+
+    try {
+
+        const response = await aiClient.delete(
+            `/api/documents/${documentId.toString()}`,
+            {
+                params: {
+                    user_id: userId.toString()
+                }
+            }
+        );
+
+        if (response.data?.status !== "success") {
+
+            throw new ApiError(
+                502,
+                "Invalid vector deletion response"
+            );
+        }
+
+        return response.data;
+
+    } catch (error) {
+
+        if (error instanceof ApiError) {
+            throw error;
+        }
+
+        if (
+            error.code === "ECONNABORTED" ||
+            error.code === "ETIMEDOUT"
+        ) {
+            throw new ApiError(
+                504,
+                "Vector deletion timed out"
+            );
+        }
+
+        if (
+            !error.response ||
+            error.response?.status === 503
+        ) {
+            throw new ApiError(
+                503,
+                "AI service is unavailable"
+            );
+        }
+
+        throw new ApiError(
+            502,
+            "Failed to delete document vectors"
+        );
+    }
+};

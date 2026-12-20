@@ -1,10 +1,10 @@
-
 import asyncHandler from "../utils/asyncHandler.js";
 import ApiError from "../utils/ApiError.js";
 import ApiResponse from "../utils/ApiResponse.js";
 import mongoose from "mongoose";
 import { uploadPDF, deletePDF } from "../services/cloudinary.service.js";
 import Document from "../models/document.model.js";
+import {indexDocument, deleteDocumentVectors} from "../services/document.service.js";
 
 
 export const uploadDocument = asyncHandler(
@@ -62,12 +62,71 @@ export const uploadDocument = asyncHandler(
             }
             throw error;
         }
+                
+        // Update document status
+        document.status = "processing";
+        document.errorMessage = null;
+
+        await document.save();
+
+        let indexingResult;
+
+        try {
+
+            // Send PDF to FastAPI
+            indexingResult = await indexDocument(
+                file,
+                req.user.id,
+                document._id
+            );
+
+            // Validate AI service response
+            if (
+                indexingResult?.status !== "success" ||
+                !Number.isInteger(indexingResult.pages) ||
+                indexingResult.pages <= 0 ||
+                !Number.isInteger(indexingResult.chunks_processed) ||
+                indexingResult.chunks_processed <= 0
+            ) {
+                throw new Error("Invalid indexing response");
+            }
+
+        } catch (error) {
+
+            document.status = "failed";
+
+            document.errorMessage =
+                "PDF indexing failed or could not be confirmed";
+
+            await document.save();
+
+            return res.status(201).json(
+                new ApiResponse(
+                    201,
+                    document,
+                    "PDF uploaded but indexing was unsuccessful"
+                )
+            );
+        }
+
+        // Update successful indexing metadata
+        document.status = "indexed";
+
+        document.totalPages = indexingResult.pages;
+
+        document.totalChunks = indexingResult.chunks_processed;
+
+        document.indexedAt = new Date();
+
+        document.errorMessage = null;
+
+        await document.save();
 
         return res.status(201).json(
             new ApiResponse(
                 201,
                 document,
-                "PDF uploaded successfully"
+                "PDF uploaded and indexed successfully"
             )
         );
     }
@@ -80,6 +139,7 @@ export const deleteDocument = asyncHandler(
         const { id } = req.params;
 
         if (!mongoose.isObjectIdOrHexString(id)) {
+
             throw new ApiError(
                 400,
                 "Invalid document ID"
@@ -92,21 +152,47 @@ export const deleteDocument = asyncHandler(
         });
 
         if (!document) {
+
             throw new ApiError(
                 404,
                 "Document not found"
             );
         }
 
+        if (document.status === "processing") {
+
+            throw new ApiError(
+                409,
+                "Document is currently processing"
+            );
+        }
+
+        // Prevent new chat requests using this document
+        document.status = "failed";
+        document.errorMessage = "Document deletion pending";
+
+        await document.save();
+
+        // Delete vectors from ChromaDB
+        await deleteDocumentVectors(
+            req.user.id,
+            document._id
+        );
+
+        // Delete original PDF from Cloudinary
         try {
+
             await deletePDF(document.publicId);
+
         } catch (error) {
+
             throw new ApiError(
                 502,
                 "Failed to delete PDF from storage"
             );
         }
 
+        // Delete MongoDB metadata
         await document.deleteOne();
 
         return res.status(200).json(
@@ -118,8 +204,6 @@ export const deleteDocument = asyncHandler(
         );
     }
 );
-
-
 
 export const getDocuments = asyncHandler(
     async (req, res) => {

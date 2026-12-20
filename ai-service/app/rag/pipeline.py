@@ -104,11 +104,15 @@ class RAGPipeline:
     def ask(
         self,
         query: str,
+        user_id: str,
+        document_ids: list[str],
         top_k=config.TOP_K
     ):
 
         retrieved_docs = self.retriever.retrieve(
             query=query,
+            user_id=user_id,
+            document_ids=document_ids,
             top_k=top_k
         )
 
@@ -150,6 +154,7 @@ class RAGPipeline:
 
             sources.append({
                 "citation_id": f"S{index}",
+                "document_id": metadata.get("document_id"),
                 "file_name": metadata.get(
                     "file_name"
                 ),
