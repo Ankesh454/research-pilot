@@ -2,7 +2,9 @@ from contextlib import asynccontextmanager
 from threading import Lock
 
 from fastapi import FastAPI
+from fastapi import Depends
 
+from app.dependencies import verify_internal_api_key
 from app.config import config
 
 from app.rag.pipeline import RAGPipeline
@@ -44,7 +46,19 @@ app.include_router(health.router)
 app.include_router(chat.router)
 
 app.include_router(documents.router)
+app.include_router(
+    documents.router,
+    dependencies=[
+        Depends(verify_internal_api_key)
+    ]
+)
 
+app.include_router(
+    chat.router,
+    dependencies=[
+        Depends(verify_internal_api_key)
+    ]
+)
 
 @app.get("/")
 def root():

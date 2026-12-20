@@ -1,7 +1,7 @@
 
 import logging
 import uuid
-
+import re
 from pathlib import Path
 
 from fastapi import (
@@ -23,7 +23,7 @@ from app.schemas.document_schema import (
     DocumentUploadResponse,
     DocumentStatsResponse
 )
-
+from fastapi import Form
 
 logger = logging.getLogger(__name__)
 
@@ -44,17 +44,30 @@ def upload_document(
     file: UploadFile = File(...),
     pipeline: RAGPipeline = Depends(
         get_rag_pipeline
-    )
+    ),
+    user_id: str = Form(...),
+    document_id: str = Form(...)
 ):
 
     file_path = None
 
     try:
-
         original_name = Path(
             file.filename or ""
         ).name
 
+        if not re.fullmatch(r"[0-9a-fA-F]{24}", user_id):
+            raise HTTPException(
+                status_code=400,
+                detail="Invalid user ID"
+            )
+
+        if not re.fullmatch(r"[0-9a-fA-F]{24}", document_id):
+            raise HTTPException(
+                status_code=400,
+                detail="Invalid document ID"
+            )
+        
         if not original_name.lower().endswith(".pdf"):
 
             raise HTTPException(
@@ -102,7 +115,8 @@ def upload_document(
             result = pipeline.index_documents(
                 file_path=file_path,
                 original_filename=original_name,
-                document_id=document_id
+                document_id=document_id,
+                user_id=user_id
             )
 
         if result["status"] != "success":

@@ -46,7 +46,15 @@ class Config:
     SCORE_THRESHOLD = float(
         os.getenv("SCORE_THRESHOLD", "0.25")
     )
+
     MAX_FILE_SIZE = 20 * 1024 * 1024
+
+    AI_SERVICE_API_KEY = os.getenv("AI_SERVICE_API_KEY")
 
 
 config = Config()
+
+if not config.AI_SERVICE_API_KEY:
+    raise RuntimeError(
+        "AI_SERVICE_API_KEY is missing"
+    )

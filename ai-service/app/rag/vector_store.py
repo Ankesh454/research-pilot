@@ -3,6 +3,7 @@ import chromadb
 from app.config import config
 
 class VectorStoreManager:
+
     def __init__(
         self,
         persist_directory=config.VECTOR_STORE_DIR,
@@ -19,7 +20,11 @@ class VectorStoreManager:
 
 
     def _initialize_store(self):
-        self.persist_directory.mkdir(parents=True,exist_ok=True)
+
+        self.persist_directory.mkdir(
+            parents=True,
+            exist_ok=True
+        )
 
         self.client = chromadb.PersistentClient(
             path=str(self.persist_directory)
@@ -39,16 +44,18 @@ class VectorStoreManager:
             )
         )
 
-        print("Vector store initialized:",self.collection_name)
-        print("Existing chunks:",self.collection.count())
+        print("Vector store initialized:", self.collection_name)
+        print("Existing chunks:", self.collection.count())
 
 
     def _generate_id(self, document):
 
         metadata = document.metadata
 
+        # Updated: Include user and document ownership
         content = (
-            f"{metadata.get('source', '')}|"
+            f"{metadata.get('user_id', '')}|"
+            f"{metadata.get('document_id', '')}|"
             f"{metadata.get('page_number', 0)}|"
             f"{metadata.get('start_index', 0)}|"
             f"{document.page_content}"

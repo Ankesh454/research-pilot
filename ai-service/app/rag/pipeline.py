@@ -33,7 +33,7 @@ class RAGPipeline:
         self.llm_manager = None
 
 
-    def index_documents(self, file_path=None, original_filename=None, document_id=None):
+    def index_documents(self, file_path=None, original_filename=None, document_id=None, user_id=None):
 
         if file_path:
 
@@ -55,17 +55,15 @@ class RAGPipeline:
             }
 
         for document in documents:
-            if original_filename:
 
-                document.metadata["file_name"] = (
-                    original_filename
-                )
+            if original_filename is not None:
+                document.metadata["file_name"] = original_filename
 
-            if document_id:
+            if document_id is not None:
+                document.metadata["document_id"] = document_id
 
-                document.metadata["document_id"] = (
-                    document_id
-                )
+            if user_id is not None:
+                document.metadata["user_id"] = user_id
 
         chunks = self.splitter.split_documents(
             documents
