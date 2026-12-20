@@ -5,9 +5,6 @@ import {
     registerUser,
     loginUser,
 } from "../services/auth.service.js";
-import {
-    rotateSession
-} from "../services/session.service.js";
 
 import {
     setAccessTokenCookie,

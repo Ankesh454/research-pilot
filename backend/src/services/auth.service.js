@@ -2,18 +2,14 @@ import User from "../models/user.model.js";
 
 import ApiError from "../utils/ApiError.js";
 import { generateAccessToken } from "../utils/token.js";
-import { createSession } from "./session.service.js";
 import {
     hashPassword,
     comparePassword
 } from "../utils/password.js";
 
-import { randomBytes } from "node:crypto";
 
 
-const dummyPasswordHash = await hashPassword(
-    randomBytes(32).toString("hex")
-);
+const dummyPasswordHash = await hashPassword("invalid-login-placeholder");
 
 
 const sanitizeUser = (user) => {

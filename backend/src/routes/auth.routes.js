@@ -3,22 +3,13 @@ import { Router } from "express";
 import {
     register,
     login,
-    refresh
+    getMe,
+    logout
 } from "../controllers/auth.controller.js";
-
-import {
-    registerSchema,
-    loginSchema,
-    refreshSchema
-} from "../validators/auth.validator.js";
-
-import {
-    validate
-} from "../middlewares/validate.middleware.js";
-
 import {
     authLimiter
 } from "../middlewares/rateLimit.middleware.js";
+import { authenticate } from "../middlewares/auth.middleware.js";
 
 
 const router = Router();
@@ -29,8 +20,6 @@ router.post(
     "/register",
 
     authLimiter,
-
-    validate(registerSchema),
 
     register
 
@@ -43,17 +32,11 @@ router.post(
 
     authLimiter,
 
-    validate(loginSchema),
-
     login
 
 );
 
-router.post(
-    "/refresh",
-    authLimiter,
-    validate(refreshSchema),
-    refresh
-);
+router.get("/me", authenticate, getMe);
+router.post("/logout", logout);
 
 export default router;

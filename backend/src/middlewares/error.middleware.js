@@ -1,5 +1,5 @@
 import ApiError from "../utils/ApiError.js";
-
+import multer from "multer";
 export const errorHandler = (
     error,
     req,
@@ -43,6 +43,24 @@ export const errorHandler = (
         "Unexpected error:",
         error.name
     );
+    
+    if (error instanceof multer.MulterError) {
+
+        const statusCode =
+            error.code === "LIMIT_FILE_SIZE" ? 413 : 400;
+
+        const message =
+            error.code === "LIMIT_FILE_SIZE"
+                ? "PDF size must not exceed 10 MiB"
+                : "Invalid file upload";
+
+        return res.status(statusCode).json({
+            success: false,
+            statusCode,
+            message,
+            errors: []
+        });
+    }
 
     return res.status(500).json({
         success: false,

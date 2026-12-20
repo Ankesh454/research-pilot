@@ -16,16 +16,18 @@ const documentSchema = new mongoose.Schema({
         maxlength: 255
     },
 
-    storageKey: {
+    publicId: {
         type: String,
-        required: true,
-        unique: true
+        required: true
     },
+
+    resourceType: { type: String, enum: ["raw"], default: "raw", required: true },
+    deliveryType: { type: String, enum: ["authenticated"], default: "authenticated", required: true },
 
     storageProvider: {
         type: String,
-        enum: ["cloudflare-r2"],
-        default: "cloudflare-r2"
+        enum: ["cloudinary"],
+        default: "cloudinary"
     },
 
     mimeType: {
@@ -39,12 +41,6 @@ const documentSchema = new mongoose.Schema({
         required: true,
         min: 1,
         max: 20 * 1024 * 1024
-    },
-
-    fileHash: {
-        type: String,
-        required: true,
-        match: /^[a-f0-9]{64}$/
     },
 
     totalPages: {
@@ -62,14 +58,12 @@ const documentSchema = new mongoose.Schema({
     status: {
         type: String,
         enum: [
-            "pending",
             "uploaded",
             "processing",
             "indexed",
-            "failed",
-            "deleting"
+            "failed"
         ],
-        default: "pending"
+        default: "uploaded"
     },
 
     indexedAt: {
@@ -91,13 +85,6 @@ const documentSchema = new mongoose.Schema({
 documentSchema.index({
     userId: 1,
     createdAt: -1
-});
-
-documentSchema.index({
-    userId: 1,
-    fileHash: 1
-}, {
-    unique: true
 });
 
 

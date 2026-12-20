@@ -1,10 +1,9 @@
-
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import morgan from "morgan";
 import cookieParser from "cookie-parser";
-
+import documentRoutes from "./routes/document.routes.js";
 import { env } from "./config/env.js";
 
 import authRoutes from "./routes/auth.routes.js";
@@ -38,7 +37,6 @@ app.use(cookieParser());
 
 app.use(morgan("dev"));
 
-
 app.get("/", (req, res) => {
 
     res.status(200).json({
@@ -64,14 +62,13 @@ app.get("/api/health", (req, res) => {
 app.use("/api", csrfProtection);
 app.use("/api/auth", authRoutes);
 app.use("/api/chat", chatRoutes);
-
+app.use("/api/documents", documentRoutes);
 
 app.use((req, res, next) => {
 
     next(new ApiError(404, "Route not found"));
 
 });
-
 
 app.use(errorHandler);
 
