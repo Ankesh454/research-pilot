@@ -12,7 +12,7 @@ export const validateChat = (body) => {
 
     const topK =
         body?.top_k === undefined
-            ? 5
+            ? 8
             : body.top_k;
 
 

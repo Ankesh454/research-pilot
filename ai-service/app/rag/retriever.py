@@ -1,4 +1,9 @@
+import logging
+
 from app.config import config
+
+logger = logging.getLogger(__name__)
+
 
 class RAGRetriever:
 
@@ -119,9 +124,14 @@ class RAGRetriever:
                     "rank": len(retrieved_docs) + 1
                 })
 
-        print(
-            "Retrieved chunks:",
-            len(retrieved_docs)
+        logger.info(
+            "Retrieved %d/%d candidates above threshold %.2f (user=%s, docs=%d, requested_top_k=%d)",
+            len(retrieved_docs),
+            len(ids),
+            score_threshold,
+            user_id,
+            len(document_ids),
+            top_k
         )
 
         return retrieved_docs

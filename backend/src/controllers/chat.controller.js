@@ -1,3 +1,4 @@
+import crypto from "crypto";
 import asyncHandler from "../utils/asyncHandler.js";
 import ApiResponse from "../utils/ApiResponse.js";
 import ApiError from "../utils/ApiError.js";
@@ -24,6 +25,8 @@ export const chat = asyncHandler(
         } = req.body;
 
         const userId = req.user.id;
+        const requestId = req.get("X-Request-Id") || crypto.randomUUID();
+        res.set("X-Request-Id", requestId);
 
 
         // 1. Verify conversation ownership
@@ -80,7 +83,8 @@ export const chat = asyncHandler(
             question,
             userId,
             documentIds,
-            top_k
+            top_k,
+            requestId
         );
 
         const latencyMs =
@@ -97,10 +101,19 @@ export const chat = asyncHandler(
             !Number.isInteger(result.retrieved_chunks) ||
             result.retrieved_chunks < 0
         ) {
+            console.error("[chat.controller] Invalid AI service response", {
+                requestId,
+                latencyMs,
+                answerType: typeof result?.answer,
+                answerLength: typeof result?.answer === "string" ? result.answer.length : null,
+                answerTrimmedEmpty: typeof result?.answer === "string" ? !result.answer.trim() : true,
+                hasSources: Array.isArray(result?.sources),
+                retrievedChunks: result?.retrieved_chunks ?? null
+            });
 
             throw new ApiError(
                 502,
-                "Invalid AI service response"
+                "AI service returned an empty or invalid answer. Please try again."
             );
         }
 

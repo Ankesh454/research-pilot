@@ -6,6 +6,8 @@ from pydantic import (
     field_validator
 )
 
+from app.config import config
+
 
 class ChatRequest(BaseModel):
 
@@ -24,7 +26,7 @@ class ChatRequest(BaseModel):
     )
 
     top_k: int = Field(
-        default=5,
+        default=config.TOP_K,
         ge=1,
         le=20
     )

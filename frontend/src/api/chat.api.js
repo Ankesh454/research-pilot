@@ -5,7 +5,7 @@ import api from "./axios";
  * Uses an extended timeout to accommodate LLM + vector retrieval latency.
  * Backend: POST /api/chat -> { data: { conversationId, userMessage, assistantMessage } }
  */
-export const sendChatMessage = async ({ question, conversationId, topK = 5 }) => {
+export const sendChatMessage = async ({ question, conversationId, topK = 8 }) => {
   const response = await api.post(
     "/chat",
     {

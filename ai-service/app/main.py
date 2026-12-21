@@ -1,8 +1,14 @@
+import logging
 from contextlib import asynccontextmanager
 from threading import Lock
 
 from fastapi import FastAPI
 from fastapi import Depends
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s %(levelname)s %(name)s: %(message)s"
+)
 
 from app.dependencies import verify_internal_api_key
 from app.config import config
