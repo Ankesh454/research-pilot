@@ -30,7 +30,7 @@ class Config:
 
     CHUNK_OVERLAP = int(os.getenv("CHUNK_OVERLAP", "50"))
 
-    TOP_K = int(os.getenv("TOP_K", "5"))
+    TOP_K = int(os.getenv("TOP_K", "8"))
 
     DATA_DIR = BASE_DIR / "Data"
 
