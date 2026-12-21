@@ -1,6 +1,6 @@
 # ResearchPILOT — AI-Powered Research Assistant
 
-ResearchAI is a full-stack, AI-powered research assistant that enables users to upload research papers, explore document content, and ask context-aware questions using Retrieval-Augmented Generation (RAG).
+ResearchPILOT is a full-stack, AI-powered research assistant that enables users to upload research papers, explore document content, and ask context-aware questions using Retrieval-Augmented Generation (RAG).
 
 The application combines semantic search, vector embeddings, large language models, secure authentication, and cloud-based document management into a unified research workspace.
 
@@ -66,7 +66,7 @@ The application combines semantic search, vector embeddings, large language mode
 
 ## System Architecture
 
-ResearchAI follows a modular architecture that separates the frontend, application backend, and AI processing service.
+ResearchPILOT follows a modular architecture that separates the frontend, application backend, and AI processing service.
 
 ```mermaid
 flowchart TD
@@ -158,7 +158,7 @@ flowchart TD
 
 ## Embedding Model
 
-ResearchAI uses the `all-MiniLM-L6-v2` sentence transformer model to convert text into dense numerical vectors.
+ResearchPILOT uses the `all-MiniLM-L6-v2` sentence transformer model to convert text into dense numerical vectors.
 
 | Parameter | Value |
 |---|---|
@@ -175,7 +175,7 @@ Retrieval parameters are configurable through environment variables. Runtime set
 
 ## Large Language Model Integration
 
-ResearchAI integrates with OpenRouter to access large language models through a unified API.
+ResearchPILOT integrates with OpenRouter to access large language models through a unified API.
 
 The model is configurable without modifying the core RAG pipeline.
 
@@ -199,7 +199,7 @@ Free-model availability, response quality, and generation latency depend on the 
 The project is organized into three primary services. The following is a simplified architectural representation.
 
 ```text
-ResearchAI/
+ResearchPILOT/
 │
 ├── frontend/
 │   ├── src/
@@ -254,7 +254,7 @@ Make sure the following tools and services are available:
 
 ```bash
 git clone <your-repository-url>
-cd ResearchAI
+cd ResearchPILOT
 ```
 
 ### 2. Set Up the AI Service
@@ -272,7 +272,7 @@ pip install -r requirements.txt
 Create a `.env` file inside the AI service directory.
 
 ```env
-APP_NAME=ResearchAI
+APP_NAME=ResearchPILOT
 APP_VERSION=1.0.0
 
 OPENROUTER_API_KEY=your_openrouter_api_key
@@ -363,7 +363,7 @@ All three services must be running simultaneously for the complete application t
 
 ## Usage
 
-1. Register or log in to ResearchAI.
+1. Register or log in to ResearchPILOT.
 2. Open the research workspace.
 3. Upload a research paper in PDF format.
 4. Wait for document processing and indexing.
@@ -383,7 +383,7 @@ All three services must be running simultaneously for the complete application t
 
 ## Security
 
-ResearchAI incorporates security controls across the application and AI service.
+ResearchPILOT incorporates security controls across the application and AI service.
 
 - JWT-based user authentication.
 - HTTP-only authentication cookies.
@@ -400,7 +400,7 @@ API keys, database credentials, JWT secrets, private documents, and local vector
 
 ## Current Development Status
 
-ResearchAI is currently under active development.
+ResearchPILOT is currently under active development.
 
 | Feature | Status |
 |---|---|
@@ -454,7 +454,7 @@ ResearchAI is currently under active development.
 
 ## Learning Objectives
 
-ResearchAI demonstrates the practical integration of:
+ResearchPILOT demonstrates the practical integration of:
 
 - Full-stack web development.
 - Natural language processing.
@@ -476,4 +476,4 @@ Developed as a full-stack AI engineering project focused on research assistance,
 
 ---
 
-ResearchAI — Making research more accessible through AI-powered document intelligence.
+ResearchPILOT — Making research more accessible through AI-powered document intelligence.
