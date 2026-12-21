@@ -1,4 +1,4 @@
-# ResearchAI — AI-Powered Research Assistant
+# ResearchPILOT — AI-Powered Research Assistant
 
 ResearchAI is a full-stack, AI-powered research assistant that enables users to upload research papers, explore document content, and ask context-aware questions using Retrieval-Augmented Generation (RAG).
 
