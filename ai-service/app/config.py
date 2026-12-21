@@ -52,6 +52,16 @@ class Config:
     AI_SERVICE_API_KEY = os.getenv("AI_SERVICE_API_KEY")
 
 
+    RERANKER_MODEL = os.getenv(
+        "RERANKER_MODEL",
+        "cross-encoder/ms-marco-MiniLM-L-6-v2"
+    )
+
+    HYBRID_TOP_K = int(
+        os.getenv("HYBRID_TOP_K", "20")
+    )
+
+
 config = Config()
 
 if not config.AI_SERVICE_API_KEY:

@@ -135,7 +135,47 @@ class VectorStoreManager:
 
         return len(ids)
 
+    def get_document_chunks(
+        self,
+        user_id: str,
+        document_ids: list[str]
+    ):
+        # Never retrieve without ownership filters
+        if not user_id or not document_ids:
+            return []
 
+        results = self.collection.get(
+            where={
+                "$and": [
+                    {"user_id": user_id},
+                    {
+                        "document_id": {
+                            "$in": document_ids
+                        }
+                    }
+                ]
+            },
+            include=["documents", "metadatas"]
+        )
+
+        chunks = []
+
+        for chunk_id, content, metadata in zip(
+            results["ids"],
+            results["documents"],
+            results["metadatas"]
+        ):
+            if not content or not content.strip():
+                continue
+
+            chunks.append({
+                "chunk_id": chunk_id,
+                "content": content,
+                "metadata": metadata
+            })
+
+        return chunks
+        
     def count(self):
         return self.collection.count()
 

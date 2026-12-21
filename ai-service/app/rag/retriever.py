@@ -116,6 +116,11 @@ class RAGRetriever:
                 retrieved_docs.append({
                     "id": doc_id,
                     "document": document,
+
+                    # Common fields for hybrid retrieval
+                    "chunk_id": doc_id,
+                    "content": document,
+
                     "metadata": metadata or {},
                     "distance": float(distance),
                     "similarity_score": float(
