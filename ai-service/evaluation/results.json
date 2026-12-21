@@ -1,0 +1,674 @@
+{
+    "dense": {
+        "summary": {
+            "precision_at_5": 0.24000000000000002,
+            "recall_at_5": 0.55,
+            "mrr_at_5": 0.6233333333333333,
+            "hit_rate_at_5": 0.9,
+            "f1_at_5": 0.3261904761904762,
+            "avg_latency_ms": 22.08427479963575
+        },
+        "questions": [
+            {
+                "question_id": "Q1",
+                "question": "How many attention heads are used in the base Transformer model?",
+                "retrieved_ids": [
+                    "f5bfc8c8855568eedee95aba44eb4b1560b8699c76ff7ade3c4b4699cb28f66a",
+                    "0d78f496d85256aa4c2fe5dfbac40cb793780ca91c31c60907fb192a072b5f08",
+                    "20a184f0313ed97871c73faf8f1eeba556e5675ed390b13ac9723ee115a601f2",
+                    "debda100318aad89af4ccfd1c2b59f874954dae9b79f1889e3caf5fbb9d4b934",
+                    "60255e1a92bb8317680cea3c5f824cb59a6ef37afeec120ac39cee825707445f"
+                ],
+                "relevant_ids": [
+                    "60255e1a92bb8317680cea3c5f824cb59a6ef37afeec120ac39cee825707445f",
+                    "839abe11a80e531ea234ceccd7220650f99b50e9b61a161e1a381e95b02c3bce"
+                ],
+                "precision": 0.2,
+                "recall": 0.5,
+                "reciprocal_rank": 0.2,
+                "hit": 1.0,
+                "f1": 0.28571428571428575,
+                "latency_ms": 9.944208002707455
+            },
+            {
+                "question_id": "Q2",
+                "question": "How many layers are in the Transformer encoder?",
+                "retrieved_ids": [
+                    "cbf035500d20e5d04bf09c6e6771daadc49962d3750de4d66365de235c41a32b",
+                    "8ac6f0e6486d567f023f6c50cafa832dba6d6e7714a16a447dc5bb4876cb8755",
+                    "5f5c882f4d4d1c0b2d685a998b9125a8ec360dcbbb4bd374ac926408d640d696",
+                    "c9078186d9aa95e9a7fe499cb29560df066b07a942e83457042f654bc1dffa9b",
+                    "91c4d68889ea1d02ae25b686e495b887bb794d5034a7fdd520b03195eea28d67"
+                ],
+                "relevant_ids": [
+                    "cbf035500d20e5d04bf09c6e6771daadc49962d3750de4d66365de235c41a32b",
+                    "839abe11a80e531ea234ceccd7220650f99b50e9b61a161e1a381e95b02c3bce"
+                ],
+                "precision": 0.2,
+                "recall": 0.5,
+                "reciprocal_rank": 1.0,
+                "hit": 1.0,
+                "f1": 0.28571428571428575,
+                "latency_ms": 11.527291000675177
+            },
+            {
+                "question_id": "Q3",
+                "question": "How many layers are in the Transformer decoder?",
+                "retrieved_ids": [
+                    "5f5c882f4d4d1c0b2d685a998b9125a8ec360dcbbb4bd374ac926408d640d696",
+                    "c9078186d9aa95e9a7fe499cb29560df066b07a942e83457042f654bc1dffa9b",
+                    "8ac6f0e6486d567f023f6c50cafa832dba6d6e7714a16a447dc5bb4876cb8755",
+                    "cbf035500d20e5d04bf09c6e6771daadc49962d3750de4d66365de235c41a32b",
+                    "f5bfc8c8855568eedee95aba44eb4b1560b8699c76ff7ade3c4b4699cb28f66a"
+                ],
+                "relevant_ids": [
+                    "c9078186d9aa95e9a7fe499cb29560df066b07a942e83457042f654bc1dffa9b",
+                    "839abe11a80e531ea234ceccd7220650f99b50e9b61a161e1a381e95b02c3bce"
+                ],
+                "precision": 0.2,
+                "recall": 0.5,
+                "reciprocal_rank": 0.5,
+                "hit": 1.0,
+                "f1": 0.28571428571428575,
+                "latency_ms": 114.21033299848204
+            },
+            {
+                "question_id": "Q4",
+                "question": "What is the model dimension d_model in the base Transformer?",
+                "retrieved_ids": [
+                    "5f5c882f4d4d1c0b2d685a998b9125a8ec360dcbbb4bd374ac926408d640d696",
+                    "839abe11a80e531ea234ceccd7220650f99b50e9b61a161e1a381e95b02c3bce",
+                    "8ac6f0e6486d567f023f6c50cafa832dba6d6e7714a16a447dc5bb4876cb8755",
+                    "1803180c9115c32e8a0e6ea314e71f7e8b9ca260d0f0830f53c859a4ac33aee4",
+                    "91c4d68889ea1d02ae25b686e495b887bb794d5034a7fdd520b03195eea28d67"
+                ],
+                "relevant_ids": [
+                    "5f5c882f4d4d1c0b2d685a998b9125a8ec360dcbbb4bd374ac926408d640d696",
+                    "422cf0240fdb684737796889394f3218e705f42e2a7d099f73ee5fad559b5a40",
+                    "839abe11a80e531ea234ceccd7220650f99b50e9b61a161e1a381e95b02c3bce"
+                ],
+                "precision": 0.4,
+                "recall": 0.6666666666666666,
+                "reciprocal_rank": 1.0,
+                "hit": 1.0,
+                "f1": 0.5,
+                "latency_ms": 32.9347080005391
+            },
+            {
+                "question_id": "Q5",
+                "question": "What is the inner dimension of the base Transformer's feed-forward network?",
+                "retrieved_ids": [
+                    "5f5c882f4d4d1c0b2d685a998b9125a8ec360dcbbb4bd374ac926408d640d696",
+                    "0d78f496d85256aa4c2fe5dfbac40cb793780ca91c31c60907fb192a072b5f08",
+                    "8ac6f0e6486d567f023f6c50cafa832dba6d6e7714a16a447dc5bb4876cb8755",
+                    "20a184f0313ed97871c73faf8f1eeba556e5675ed390b13ac9723ee115a601f2",
+                    "422cf0240fdb684737796889394f3218e705f42e2a7d099f73ee5fad559b5a40"
+                ],
+                "relevant_ids": [
+                    "422cf0240fdb684737796889394f3218e705f42e2a7d099f73ee5fad559b5a40",
+                    "c9511b836250870b5ca6cb4513649dd85bbb2536fd58230a5f1509ed8579f1cc",
+                    "839abe11a80e531ea234ceccd7220650f99b50e9b61a161e1a381e95b02c3bce"
+                ],
+                "precision": 0.2,
+                "recall": 0.3333333333333333,
+                "reciprocal_rank": 0.2,
+                "hit": 1.0,
+                "f1": 0.25,
+                "latency_ms": 10.015500000008615
+            },
+            {
+                "question_id": "Q6",
+                "question": "Which optimizer was used to train the Transformer?",
+                "retrieved_ids": [
+                    "c9d8884e8dba1d54ca9f70012cd5c50b5969d05a9f72e3137211f87402761d4f",
+                    "38e43af9e9e653ef1e7a9f73a399f407fffa06bc6ab1d51e4969fe9b731efae9",
+                    "1803180c9115c32e8a0e6ea314e71f7e8b9ca260d0f0830f53c859a4ac33aee4",
+                    "0d78f496d85256aa4c2fe5dfbac40cb793780ca91c31c60907fb192a072b5f08",
+                    "f5bfc8c8855568eedee95aba44eb4b1560b8699c76ff7ade3c4b4699cb28f66a"
+                ],
+                "relevant_ids": [
+                    "3a74a6a39a954d21f78c831a38a2139ad1f3723dacdb0f0c89a2068c879c3d2b"
+                ],
+                "precision": 0.0,
+                "recall": 0.0,
+                "reciprocal_rank": 0.0,
+                "hit": 0.0,
+                "f1": 0.0,
+                "latency_ms": 7.430082998325815
+            },
+            {
+                "question_id": "Q7",
+                "question": "How many learning rate warmup steps were used?",
+                "retrieved_ids": [
+                    "9e3493e786965729d3b4bea7cd0702c923f424aa964b40cb7870cc2f100faa8a",
+                    "3a74a6a39a954d21f78c831a38a2139ad1f3723dacdb0f0c89a2068c879c3d2b",
+                    "e42bcc5906971ab41c41c9a5af540826623fdb5facab1b30f9e7dbb3ed9c8b40",
+                    "38e43af9e9e653ef1e7a9f73a399f407fffa06bc6ab1d51e4969fe9b731efae9",
+                    "c9d8884e8dba1d54ca9f70012cd5c50b5969d05a9f72e3137211f87402761d4f"
+                ],
+                "relevant_ids": [
+                    "9e3493e786965729d3b4bea7cd0702c923f424aa964b40cb7870cc2f100faa8a"
+                ],
+                "precision": 0.2,
+                "recall": 1.0,
+                "reciprocal_rank": 1.0,
+                "hit": 1.0,
+                "f1": 0.33333333333333337,
+                "latency_ms": 11.790458996983944
+            },
+            {
+                "question_id": "Q8",
+                "question": "What GPU hardware was used to train the Transformer models?",
+                "retrieved_ids": [
+                    "c9d8884e8dba1d54ca9f70012cd5c50b5969d05a9f72e3137211f87402761d4f",
+                    "5f5c882f4d4d1c0b2d685a998b9125a8ec360dcbbb4bd374ac926408d640d696",
+                    "1803180c9115c32e8a0e6ea314e71f7e8b9ca260d0f0830f53c859a4ac33aee4",
+                    "8ac6f0e6486d567f023f6c50cafa832dba6d6e7714a16a447dc5bb4876cb8755",
+                    "38e43af9e9e653ef1e7a9f73a399f407fffa06bc6ab1d51e4969fe9b731efae9"
+                ],
+                "relevant_ids": [
+                    "e42bcc5906971ab41c41c9a5af540826623fdb5facab1b30f9e7dbb3ed9c8b40",
+                    "184e37976b88774815557416defa3ab63842b52a895f88c172f4d4b0a0f7deb8",
+                    "1803180c9115c32e8a0e6ea314e71f7e8b9ca260d0f0830f53c859a4ac33aee4"
+                ],
+                "precision": 0.2,
+                "recall": 0.3333333333333333,
+                "reciprocal_rank": 0.3333333333333333,
+                "hit": 1.0,
+                "f1": 0.25,
+                "latency_ms": 8.018917000299552
+            },
+            {
+                "question_id": "Q9",
+                "question": "Which mathematical functions are used for sinusoidal positional encoding?",
+                "retrieved_ids": [
+                    "ffc1a61baf5abf5de87819b8fffa5c9985616e0d244c8c1c62022258e324f8cc",
+                    "1171265c56041a9e1883f8cd671243d05650f240c9ec794415cf01fd29c13031",
+                    "9cd6d43ebeb1dd999010ccc53cfdf978bcd52915f8d62bcc271ea62e4476d8aa",
+                    "1b2cc623b67d6a89c319e65e710b898299b3adfbba030ff36c58a79385cab5e0",
+                    "047cb798ea9b1e171e623c70b50e5c3cae0d7af2a6472806f2d91365d41537d4"
+                ],
+                "relevant_ids": [
+                    "ffc1a61baf5abf5de87819b8fffa5c9985616e0d244c8c1c62022258e324f8cc",
+                    "1171265c56041a9e1883f8cd671243d05650f240c9ec794415cf01fd29c13031"
+                ],
+                "precision": 0.4,
+                "recall": 1.0,
+                "reciprocal_rank": 1.0,
+                "hit": 1.0,
+                "f1": 0.5714285714285715,
+                "latency_ms": 7.250290997035336
+            },
+            {
+                "question_id": "Q10",
+                "question": "What BLEU score did the big Transformer achieve on WMT 2014 English-to-German translation?",
+                "retrieved_ids": [
+                    "1803180c9115c32e8a0e6ea314e71f7e8b9ca260d0f0830f53c859a4ac33aee4",
+                    "d98aa7c88131410f52b2a1249e584912c6839eea4a3c089ff3bd6cba85287309",
+                    "38e43af9e9e653ef1e7a9f73a399f407fffa06bc6ab1d51e4969fe9b731efae9",
+                    "9e57990eb3bd9895b74cf0f7e4c5059a8ef2d537c26edf4a256b2d837d547ead",
+                    "839abe11a80e531ea234ceccd7220650f99b50e9b61a161e1a381e95b02c3bce"
+                ],
+                "relevant_ids": [
+                    "9e57990eb3bd9895b74cf0f7e4c5059a8ef2d537c26edf4a256b2d837d547ead",
+                    "9bed4cad330bfa98064f91116e3d2e6144bc8d93f6a4e021a2edef2c36e62464",
+                    "1803180c9115c32e8a0e6ea314e71f7e8b9ca260d0f0830f53c859a4ac33aee4"
+                ],
+                "precision": 0.4,
+                "recall": 0.6666666666666666,
+                "reciprocal_rank": 1.0,
+                "hit": 1.0,
+                "f1": 0.5,
+                "latency_ms": 7.72095800130046
+            }
+        ]
+    },
+    "hybrid": {
+        "summary": {
+            "precision_at_5": 0.28,
+            "recall_at_5": 0.6833333333333333,
+            "mrr_at_5": 0.7,
+            "hit_rate_at_5": 1.0,
+            "f1_at_5": 0.38452380952380955,
+            "avg_latency_ms": 16.396491700652405
+        },
+        "questions": [
+            {
+                "question_id": "Q1",
+                "question": "How many attention heads are used in the base Transformer model?",
+                "retrieved_ids": [
+                    "1b2cc623b67d6a89c319e65e710b898299b3adfbba030ff36c58a79385cab5e0",
+                    "f5bfc8c8855568eedee95aba44eb4b1560b8699c76ff7ade3c4b4699cb28f66a",
+                    "60255e1a92bb8317680cea3c5f824cb59a6ef37afeec120ac39cee825707445f",
+                    "b8c9f4d02886d23caeca21112c342a6bd119058e2f16a669fb3240848b396c7d",
+                    "debda100318aad89af4ccfd1c2b59f874954dae9b79f1889e3caf5fbb9d4b934"
+                ],
+                "relevant_ids": [
+                    "60255e1a92bb8317680cea3c5f824cb59a6ef37afeec120ac39cee825707445f",
+                    "839abe11a80e531ea234ceccd7220650f99b50e9b61a161e1a381e95b02c3bce"
+                ],
+                "precision": 0.2,
+                "recall": 0.5,
+                "reciprocal_rank": 0.3333333333333333,
+                "hit": 1.0,
+                "f1": 0.28571428571428575,
+                "latency_ms": 15.863332999288104
+            },
+            {
+                "question_id": "Q2",
+                "question": "How many layers are in the Transformer encoder?",
+                "retrieved_ids": [
+                    "f5bfc8c8855568eedee95aba44eb4b1560b8699c76ff7ade3c4b4699cb28f66a",
+                    "8ac6f0e6486d567f023f6c50cafa832dba6d6e7714a16a447dc5bb4876cb8755",
+                    "cbf035500d20e5d04bf09c6e6771daadc49962d3750de4d66365de235c41a32b",
+                    "8e393ced5c654dcd76e2ce306af9eb82cc6865e1e4b4cff8f37072fb47bb52c5",
+                    "c9078186d9aa95e9a7fe499cb29560df066b07a942e83457042f654bc1dffa9b"
+                ],
+                "relevant_ids": [
+                    "cbf035500d20e5d04bf09c6e6771daadc49962d3750de4d66365de235c41a32b",
+                    "839abe11a80e531ea234ceccd7220650f99b50e9b61a161e1a381e95b02c3bce"
+                ],
+                "precision": 0.2,
+                "recall": 0.5,
+                "reciprocal_rank": 0.3333333333333333,
+                "hit": 1.0,
+                "f1": 0.28571428571428575,
+                "latency_ms": 16.33150000270689
+            },
+            {
+                "question_id": "Q3",
+                "question": "How many layers are in the Transformer decoder?",
+                "retrieved_ids": [
+                    "c9078186d9aa95e9a7fe499cb29560df066b07a942e83457042f654bc1dffa9b",
+                    "f5bfc8c8855568eedee95aba44eb4b1560b8699c76ff7ade3c4b4699cb28f66a",
+                    "8ac6f0e6486d567f023f6c50cafa832dba6d6e7714a16a447dc5bb4876cb8755",
+                    "8e393ced5c654dcd76e2ce306af9eb82cc6865e1e4b4cff8f37072fb47bb52c5",
+                    "5f5c882f4d4d1c0b2d685a998b9125a8ec360dcbbb4bd374ac926408d640d696"
+                ],
+                "relevant_ids": [
+                    "c9078186d9aa95e9a7fe499cb29560df066b07a942e83457042f654bc1dffa9b",
+                    "839abe11a80e531ea234ceccd7220650f99b50e9b61a161e1a381e95b02c3bce"
+                ],
+                "precision": 0.2,
+                "recall": 0.5,
+                "reciprocal_rank": 1.0,
+                "hit": 1.0,
+                "f1": 0.28571428571428575,
+                "latency_ms": 17.186375000164844
+            },
+            {
+                "question_id": "Q4",
+                "question": "What is the model dimension d_model in the base Transformer?",
+                "retrieved_ids": [
+                    "5f5c882f4d4d1c0b2d685a998b9125a8ec360dcbbb4bd374ac926408d640d696",
+                    "1803180c9115c32e8a0e6ea314e71f7e8b9ca260d0f0830f53c859a4ac33aee4",
+                    "91c4d68889ea1d02ae25b686e495b887bb794d5034a7fdd520b03195eea28d67",
+                    "c9d8884e8dba1d54ca9f70012cd5c50b5969d05a9f72e3137211f87402761d4f",
+                    "839abe11a80e531ea234ceccd7220650f99b50e9b61a161e1a381e95b02c3bce"
+                ],
+                "relevant_ids": [
+                    "5f5c882f4d4d1c0b2d685a998b9125a8ec360dcbbb4bd374ac926408d640d696",
+                    "422cf0240fdb684737796889394f3218e705f42e2a7d099f73ee5fad559b5a40",
+                    "839abe11a80e531ea234ceccd7220650f99b50e9b61a161e1a381e95b02c3bce"
+                ],
+                "precision": 0.4,
+                "recall": 0.6666666666666666,
+                "reciprocal_rank": 1.0,
+                "hit": 1.0,
+                "f1": 0.5,
+                "latency_ms": 15.505542000028072
+            },
+            {
+                "question_id": "Q5",
+                "question": "What is the inner dimension of the base Transformer's feed-forward network?",
+                "retrieved_ids": [
+                    "5f5c882f4d4d1c0b2d685a998b9125a8ec360dcbbb4bd374ac926408d640d696",
+                    "694a5bda22251849f22369e946772155e63dbbeee399c5afca6e0fdc3f433ce7",
+                    "422cf0240fdb684737796889394f3218e705f42e2a7d099f73ee5fad559b5a40",
+                    "903aab702181d2fc8365a07632276455978a6b66918196242774b5d0f999443c",
+                    "29bae6b4f0c04bced1553b70aed114b29ef5ccb0230af668ce8bb1e4ddfa0e76"
+                ],
+                "relevant_ids": [
+                    "422cf0240fdb684737796889394f3218e705f42e2a7d099f73ee5fad559b5a40",
+                    "c9511b836250870b5ca6cb4513649dd85bbb2536fd58230a5f1509ed8579f1cc",
+                    "839abe11a80e531ea234ceccd7220650f99b50e9b61a161e1a381e95b02c3bce"
+                ],
+                "precision": 0.2,
+                "recall": 0.3333333333333333,
+                "reciprocal_rank": 0.3333333333333333,
+                "hit": 1.0,
+                "f1": 0.25,
+                "latency_ms": 17.73433299968019
+            },
+            {
+                "question_id": "Q6",
+                "question": "Which optimizer was used to train the Transformer?",
+                "retrieved_ids": [
+                    "c9d8884e8dba1d54ca9f70012cd5c50b5969d05a9f72e3137211f87402761d4f",
+                    "3a74a6a39a954d21f78c831a38a2139ad1f3723dacdb0f0c89a2068c879c3d2b",
+                    "839abe11a80e531ea234ceccd7220650f99b50e9b61a161e1a381e95b02c3bce",
+                    "1b2cc623b67d6a89c319e65e710b898299b3adfbba030ff36c58a79385cab5e0",
+                    "1803180c9115c32e8a0e6ea314e71f7e8b9ca260d0f0830f53c859a4ac33aee4"
+                ],
+                "relevant_ids": [
+                    "3a74a6a39a954d21f78c831a38a2139ad1f3723dacdb0f0c89a2068c879c3d2b"
+                ],
+                "precision": 0.2,
+                "recall": 1.0,
+                "reciprocal_rank": 0.5,
+                "hit": 1.0,
+                "f1": 0.33333333333333337,
+                "latency_ms": 15.539792002527975
+            },
+            {
+                "question_id": "Q7",
+                "question": "How many learning rate warmup steps were used?",
+                "retrieved_ids": [
+                    "9e3493e786965729d3b4bea7cd0702c923f424aa964b40cb7870cc2f100faa8a",
+                    "3a74a6a39a954d21f78c831a38a2139ad1f3723dacdb0f0c89a2068c879c3d2b",
+                    "12a9934dfd7b109d3fa56e6cafb4a821d7b9ebd076f62577ed6502e4863376b4",
+                    "e42bcc5906971ab41c41c9a5af540826623fdb5facab1b30f9e7dbb3ed9c8b40",
+                    "e51e2a34ec60939a43aecbbacc74ab7b4dcb3f9b1886519e6bd72a52101dff93"
+                ],
+                "relevant_ids": [
+                    "9e3493e786965729d3b4bea7cd0702c923f424aa964b40cb7870cc2f100faa8a"
+                ],
+                "precision": 0.2,
+                "recall": 1.0,
+                "reciprocal_rank": 1.0,
+                "hit": 1.0,
+                "f1": 0.33333333333333337,
+                "latency_ms": 17.777583001588937
+            },
+            {
+                "question_id": "Q8",
+                "question": "What GPU hardware was used to train the Transformer models?",
+                "retrieved_ids": [
+                    "c9d8884e8dba1d54ca9f70012cd5c50b5969d05a9f72e3137211f87402761d4f",
+                    "e42bcc5906971ab41c41c9a5af540826623fdb5facab1b30f9e7dbb3ed9c8b40",
+                    "839abe11a80e531ea234ceccd7220650f99b50e9b61a161e1a381e95b02c3bce",
+                    "1803180c9115c32e8a0e6ea314e71f7e8b9ca260d0f0830f53c859a4ac33aee4",
+                    "d98aa7c88131410f52b2a1249e584912c6839eea4a3c089ff3bd6cba85287309"
+                ],
+                "relevant_ids": [
+                    "e42bcc5906971ab41c41c9a5af540826623fdb5facab1b30f9e7dbb3ed9c8b40",
+                    "184e37976b88774815557416defa3ab63842b52a895f88c172f4d4b0a0f7deb8",
+                    "1803180c9115c32e8a0e6ea314e71f7e8b9ca260d0f0830f53c859a4ac33aee4"
+                ],
+                "precision": 0.4,
+                "recall": 0.6666666666666666,
+                "reciprocal_rank": 0.5,
+                "hit": 1.0,
+                "f1": 0.5,
+                "latency_ms": 16.129499999806285
+            },
+            {
+                "question_id": "Q9",
+                "question": "Which mathematical functions are used for sinusoidal positional encoding?",
+                "retrieved_ids": [
+                    "ffc1a61baf5abf5de87819b8fffa5c9985616e0d244c8c1c62022258e324f8cc",
+                    "1b2cc623b67d6a89c319e65e710b898299b3adfbba030ff36c58a79385cab5e0",
+                    "1171265c56041a9e1883f8cd671243d05650f240c9ec794415cf01fd29c13031",
+                    "d2797f94db0dc5b834ada2ac49b5534f24453489f86e5c49f3c618ec1e8b873a",
+                    "17f896ba3eb74d428b7333e8f95b596ce8bb7da2a09c37c825650a59c47c8c21"
+                ],
+                "relevant_ids": [
+                    "ffc1a61baf5abf5de87819b8fffa5c9985616e0d244c8c1c62022258e324f8cc",
+                    "1171265c56041a9e1883f8cd671243d05650f240c9ec794415cf01fd29c13031"
+                ],
+                "precision": 0.4,
+                "recall": 1.0,
+                "reciprocal_rank": 1.0,
+                "hit": 1.0,
+                "f1": 0.5714285714285715,
+                "latency_ms": 16.14270900245174
+            },
+            {
+                "question_id": "Q10",
+                "question": "What BLEU score did the big Transformer achieve on WMT 2014 English-to-German translation?",
+                "retrieved_ids": [
+                    "1803180c9115c32e8a0e6ea314e71f7e8b9ca260d0f0830f53c859a4ac33aee4",
+                    "d98aa7c88131410f52b2a1249e584912c6839eea4a3c089ff3bd6cba85287309",
+                    "9e57990eb3bd9895b74cf0f7e4c5059a8ef2d537c26edf4a256b2d837d547ead",
+                    "38e43af9e9e653ef1e7a9f73a399f407fffa06bc6ab1d51e4969fe9b731efae9",
+                    "687f6d08ddfad3dff142e2300f0e2e7b5563dbdbfe788ccd6b3b0a6d31f30699"
+                ],
+                "relevant_ids": [
+                    "9e57990eb3bd9895b74cf0f7e4c5059a8ef2d537c26edf4a256b2d837d547ead",
+                    "9bed4cad330bfa98064f91116e3d2e6144bc8d93f6a4e021a2edef2c36e62464",
+                    "1803180c9115c32e8a0e6ea314e71f7e8b9ca260d0f0830f53c859a4ac33aee4"
+                ],
+                "precision": 0.4,
+                "recall": 0.6666666666666666,
+                "reciprocal_rank": 1.0,
+                "hit": 1.0,
+                "f1": 0.5,
+                "latency_ms": 15.754249998281011
+            }
+        ]
+    },
+    "advanced": {
+        "summary": {
+            "precision_at_5": 0.28,
+            "recall_at_5": 0.6833333333333333,
+            "mrr_at_5": 0.8083333333333333,
+            "hit_rate_at_5": 1.0,
+            "f1_at_5": 0.38452380952380955,
+            "avg_latency_ms": 173.38307900063228
+        },
+        "questions": [
+            {
+                "question_id": "Q1",
+                "question": "How many attention heads are used in the base Transformer model?",
+                "retrieved_ids": [
+                    "f5bfc8c8855568eedee95aba44eb4b1560b8699c76ff7ade3c4b4699cb28f66a",
+                    "1b2cc623b67d6a89c319e65e710b898299b3adfbba030ff36c58a79385cab5e0",
+                    "debda100318aad89af4ccfd1c2b59f874954dae9b79f1889e3caf5fbb9d4b934",
+                    "60255e1a92bb8317680cea3c5f824cb59a6ef37afeec120ac39cee825707445f",
+                    "20a184f0313ed97871c73faf8f1eeba556e5675ed390b13ac9723ee115a601f2"
+                ],
+                "relevant_ids": [
+                    "60255e1a92bb8317680cea3c5f824cb59a6ef37afeec120ac39cee825707445f",
+                    "839abe11a80e531ea234ceccd7220650f99b50e9b61a161e1a381e95b02c3bce"
+                ],
+                "precision": 0.2,
+                "recall": 0.5,
+                "reciprocal_rank": 0.25,
+                "hit": 1.0,
+                "f1": 0.28571428571428575,
+                "latency_ms": 173.47883399997954
+            },
+            {
+                "question_id": "Q2",
+                "question": "How many layers are in the Transformer encoder?",
+                "retrieved_ids": [
+                    "cbf035500d20e5d04bf09c6e6771daadc49962d3750de4d66365de235c41a32b",
+                    "c9078186d9aa95e9a7fe499cb29560df066b07a942e83457042f654bc1dffa9b",
+                    "f5bfc8c8855568eedee95aba44eb4b1560b8699c76ff7ade3c4b4699cb28f66a",
+                    "8ac6f0e6486d567f023f6c50cafa832dba6d6e7714a16a447dc5bb4876cb8755",
+                    "8e393ced5c654dcd76e2ce306af9eb82cc6865e1e4b4cff8f37072fb47bb52c5"
+                ],
+                "relevant_ids": [
+                    "cbf035500d20e5d04bf09c6e6771daadc49962d3750de4d66365de235c41a32b",
+                    "839abe11a80e531ea234ceccd7220650f99b50e9b61a161e1a381e95b02c3bce"
+                ],
+                "precision": 0.2,
+                "recall": 0.5,
+                "reciprocal_rank": 1.0,
+                "hit": 1.0,
+                "f1": 0.28571428571428575,
+                "latency_ms": 153.81279100256506
+            },
+            {
+                "question_id": "Q3",
+                "question": "How many layers are in the Transformer decoder?",
+                "retrieved_ids": [
+                    "c9078186d9aa95e9a7fe499cb29560df066b07a942e83457042f654bc1dffa9b",
+                    "cbf035500d20e5d04bf09c6e6771daadc49962d3750de4d66365de235c41a32b",
+                    "f5bfc8c8855568eedee95aba44eb4b1560b8699c76ff7ade3c4b4699cb28f66a",
+                    "5f5c882f4d4d1c0b2d685a998b9125a8ec360dcbbb4bd374ac926408d640d696",
+                    "8ac6f0e6486d567f023f6c50cafa832dba6d6e7714a16a447dc5bb4876cb8755"
+                ],
+                "relevant_ids": [
+                    "c9078186d9aa95e9a7fe499cb29560df066b07a942e83457042f654bc1dffa9b",
+                    "839abe11a80e531ea234ceccd7220650f99b50e9b61a161e1a381e95b02c3bce"
+                ],
+                "precision": 0.2,
+                "recall": 0.5,
+                "reciprocal_rank": 1.0,
+                "hit": 1.0,
+                "f1": 0.28571428571428575,
+                "latency_ms": 159.80504099934478
+            },
+            {
+                "question_id": "Q4",
+                "question": "What is the model dimension d_model in the base Transformer?",
+                "retrieved_ids": [
+                    "5f5c882f4d4d1c0b2d685a998b9125a8ec360dcbbb4bd374ac926408d640d696",
+                    "839abe11a80e531ea234ceccd7220650f99b50e9b61a161e1a381e95b02c3bce",
+                    "1b2cc623b67d6a89c319e65e710b898299b3adfbba030ff36c58a79385cab5e0",
+                    "c9511b836250870b5ca6cb4513649dd85bbb2536fd58230a5f1509ed8579f1cc",
+                    "1803180c9115c32e8a0e6ea314e71f7e8b9ca260d0f0830f53c859a4ac33aee4"
+                ],
+                "relevant_ids": [
+                    "5f5c882f4d4d1c0b2d685a998b9125a8ec360dcbbb4bd374ac926408d640d696",
+                    "422cf0240fdb684737796889394f3218e705f42e2a7d099f73ee5fad559b5a40",
+                    "839abe11a80e531ea234ceccd7220650f99b50e9b61a161e1a381e95b02c3bce"
+                ],
+                "precision": 0.4,
+                "recall": 0.6666666666666666,
+                "reciprocal_rank": 1.0,
+                "hit": 1.0,
+                "f1": 0.5,
+                "latency_ms": 184.28079099976458
+            },
+            {
+                "question_id": "Q5",
+                "question": "What is the inner dimension of the base Transformer's feed-forward network?",
+                "retrieved_ids": [
+                    "5f5c882f4d4d1c0b2d685a998b9125a8ec360dcbbb4bd374ac926408d640d696",
+                    "694a5bda22251849f22369e946772155e63dbbeee399c5afca6e0fdc3f433ce7",
+                    "839abe11a80e531ea234ceccd7220650f99b50e9b61a161e1a381e95b02c3bce",
+                    "903aab702181d2fc8365a07632276455978a6b66918196242774b5d0f999443c",
+                    "1b2cc623b67d6a89c319e65e710b898299b3adfbba030ff36c58a79385cab5e0"
+                ],
+                "relevant_ids": [
+                    "422cf0240fdb684737796889394f3218e705f42e2a7d099f73ee5fad559b5a40",
+                    "c9511b836250870b5ca6cb4513649dd85bbb2536fd58230a5f1509ed8579f1cc",
+                    "839abe11a80e531ea234ceccd7220650f99b50e9b61a161e1a381e95b02c3bce"
+                ],
+                "precision": 0.2,
+                "recall": 0.3333333333333333,
+                "reciprocal_rank": 0.3333333333333333,
+                "hit": 1.0,
+                "f1": 0.25,
+                "latency_ms": 164.167124999949
+            },
+            {
+                "question_id": "Q6",
+                "question": "Which optimizer was used to train the Transformer?",
+                "retrieved_ids": [
+                    "3a74a6a39a954d21f78c831a38a2139ad1f3723dacdb0f0c89a2068c879c3d2b",
+                    "c9d8884e8dba1d54ca9f70012cd5c50b5969d05a9f72e3137211f87402761d4f",
+                    "d98aa7c88131410f52b2a1249e584912c6839eea4a3c089ff3bd6cba85287309",
+                    "839abe11a80e531ea234ceccd7220650f99b50e9b61a161e1a381e95b02c3bce",
+                    "38e43af9e9e653ef1e7a9f73a399f407fffa06bc6ab1d51e4969fe9b731efae9"
+                ],
+                "relevant_ids": [
+                    "3a74a6a39a954d21f78c831a38a2139ad1f3723dacdb0f0c89a2068c879c3d2b"
+                ],
+                "precision": 0.2,
+                "recall": 1.0,
+                "reciprocal_rank": 1.0,
+                "hit": 1.0,
+                "f1": 0.33333333333333337,
+                "latency_ms": 174.962917000812
+            },
+            {
+                "question_id": "Q7",
+                "question": "How many learning rate warmup steps were used?",
+                "retrieved_ids": [
+                    "9e3493e786965729d3b4bea7cd0702c923f424aa964b40cb7870cc2f100faa8a",
+                    "3a74a6a39a954d21f78c831a38a2139ad1f3723dacdb0f0c89a2068c879c3d2b",
+                    "e51e2a34ec60939a43aecbbacc74ab7b4dcb3f9b1886519e6bd72a52101dff93",
+                    "e42bcc5906971ab41c41c9a5af540826623fdb5facab1b30f9e7dbb3ed9c8b40",
+                    "9de2c5d215fdcd1a6b8c27c0e5ced203d3e71160fc01129e21ffac924d9ca81a"
+                ],
+                "relevant_ids": [
+                    "9e3493e786965729d3b4bea7cd0702c923f424aa964b40cb7870cc2f100faa8a"
+                ],
+                "precision": 0.2,
+                "recall": 1.0,
+                "reciprocal_rank": 1.0,
+                "hit": 1.0,
+                "f1": 0.33333333333333337,
+                "latency_ms": 190.43708400204196
+            },
+            {
+                "question_id": "Q8",
+                "question": "What GPU hardware was used to train the Transformer models?",
+                "retrieved_ids": [
+                    "c9d8884e8dba1d54ca9f70012cd5c50b5969d05a9f72e3137211f87402761d4f",
+                    "1803180c9115c32e8a0e6ea314e71f7e8b9ca260d0f0830f53c859a4ac33aee4",
+                    "e42bcc5906971ab41c41c9a5af540826623fdb5facab1b30f9e7dbb3ed9c8b40",
+                    "38e43af9e9e653ef1e7a9f73a399f407fffa06bc6ab1d51e4969fe9b731efae9",
+                    "839abe11a80e531ea234ceccd7220650f99b50e9b61a161e1a381e95b02c3bce"
+                ],
+                "relevant_ids": [
+                    "e42bcc5906971ab41c41c9a5af540826623fdb5facab1b30f9e7dbb3ed9c8b40",
+                    "184e37976b88774815557416defa3ab63842b52a895f88c172f4d4b0a0f7deb8",
+                    "1803180c9115c32e8a0e6ea314e71f7e8b9ca260d0f0830f53c859a4ac33aee4"
+                ],
+                "precision": 0.4,
+                "recall": 0.6666666666666666,
+                "reciprocal_rank": 0.5,
+                "hit": 1.0,
+                "f1": 0.5,
+                "latency_ms": 171.65379099969869
+            },
+            {
+                "question_id": "Q9",
+                "question": "Which mathematical functions are used for sinusoidal positional encoding?",
+                "retrieved_ids": [
+                    "ffc1a61baf5abf5de87819b8fffa5c9985616e0d244c8c1c62022258e324f8cc",
+                    "1171265c56041a9e1883f8cd671243d05650f240c9ec794415cf01fd29c13031",
+                    "1b2cc623b67d6a89c319e65e710b898299b3adfbba030ff36c58a79385cab5e0",
+                    "91c4d68889ea1d02ae25b686e495b887bb794d5034a7fdd520b03195eea28d67",
+                    "d2797f94db0dc5b834ada2ac49b5534f24453489f86e5c49f3c618ec1e8b873a"
+                ],
+                "relevant_ids": [
+                    "ffc1a61baf5abf5de87819b8fffa5c9985616e0d244c8c1c62022258e324f8cc",
+                    "1171265c56041a9e1883f8cd671243d05650f240c9ec794415cf01fd29c13031"
+                ],
+                "precision": 0.4,
+                "recall": 1.0,
+                "reciprocal_rank": 1.0,
+                "hit": 1.0,
+                "f1": 0.5714285714285715,
+                "latency_ms": 173.27129100158345
+            },
+            {
+                "question_id": "Q10",
+                "question": "What BLEU score did the big Transformer achieve on WMT 2014 English-to-German translation?",
+                "retrieved_ids": [
+                    "1803180c9115c32e8a0e6ea314e71f7e8b9ca260d0f0830f53c859a4ac33aee4",
+                    "d98aa7c88131410f52b2a1249e584912c6839eea4a3c089ff3bd6cba85287309",
+                    "9e57990eb3bd9895b74cf0f7e4c5059a8ef2d537c26edf4a256b2d837d547ead",
+                    "38e43af9e9e653ef1e7a9f73a399f407fffa06bc6ab1d51e4969fe9b731efae9",
+                    "687f6d08ddfad3dff142e2300f0e2e7b5563dbdbfe788ccd6b3b0a6d31f30699"
+                ],
+                "relevant_ids": [
+                    "9e57990eb3bd9895b74cf0f7e4c5059a8ef2d537c26edf4a256b2d837d547ead",
+                    "9bed4cad330bfa98064f91116e3d2e6144bc8d93f6a4e021a2edef2c36e62464",
+                    "1803180c9115c32e8a0e6ea314e71f7e8b9ca260d0f0830f53c859a4ac33aee4"
+                ],
+                "precision": 0.4,
+                "recall": 0.6666666666666666,
+                "reciprocal_rank": 1.0,
+                "hit": 1.0,
+                "f1": 0.5,
+                "latency_ms": 187.9611250005837
+            }
+        ]
+    }
+}

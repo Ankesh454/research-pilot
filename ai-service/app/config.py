@@ -61,6 +61,15 @@ class Config:
         os.getenv("HYBRID_TOP_K", "20")
     )
 
+    RETRIEVAL_MODE = os.getenv(
+        "RETRIEVAL_MODE",
+        "advanced"
+    ).strip().lower()
+
+    RRF_K = int(
+        os.getenv("RRF_K", "60")
+    )
+
 
 config = Config()
 

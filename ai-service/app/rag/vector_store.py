@@ -175,7 +175,44 @@ class VectorStoreManager:
             })
 
         return chunks
-        
+
+    def get_chunk_embeddings(
+        self,
+        chunk_ids: list[str],
+        user_id: str,
+        document_ids: list[str]
+    ):
+        if not chunk_ids or not user_id or not document_ids:
+            return {}
+
+        results = self.collection.get(
+            ids=chunk_ids,
+            where={
+                "$and": [
+                    {"user_id": user_id},
+                    {
+                        "document_id": {
+                            "$in": document_ids
+                        }
+                    }
+                ]
+            },
+            include=["embeddings"]
+        )
+
+        embeddings = results["embeddings"]
+
+        if embeddings is None:
+            return {}
+
+        return {
+            chunk_id: embedding
+            for chunk_id, embedding in zip(
+                results["ids"],
+                embeddings
+            )
+        }
+
     def count(self):
         return self.collection.count()
 

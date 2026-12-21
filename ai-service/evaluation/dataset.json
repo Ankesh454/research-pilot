@@ -1,0 +1,94 @@
+[
+    {
+        "id": "Q1",
+        "question": "How many attention heads are used in the base Transformer model?",
+        "expected_answer": "8 attention heads",
+        "relevant_chunk_ids": [
+            "60255e1a92bb8317680cea3c5f824cb59a6ef37afeec120ac39cee825707445f",
+            "839abe11a80e531ea234ceccd7220650f99b50e9b61a161e1a381e95b02c3bce"
+        ]
+    },
+    {
+        "id": "Q2",
+        "question": "How many layers are in the Transformer encoder?",
+        "expected_answer": "6 identical layers",
+        "relevant_chunk_ids": [
+            "cbf035500d20e5d04bf09c6e6771daadc49962d3750de4d66365de235c41a32b",
+            "839abe11a80e531ea234ceccd7220650f99b50e9b61a161e1a381e95b02c3bce"
+        ]
+    },
+    {
+        "id": "Q3",
+        "question": "How many layers are in the Transformer decoder?",
+        "expected_answer": "6 identical layers",
+        "relevant_chunk_ids": [
+            "c9078186d9aa95e9a7fe499cb29560df066b07a942e83457042f654bc1dffa9b",
+            "839abe11a80e531ea234ceccd7220650f99b50e9b61a161e1a381e95b02c3bce"
+        ]
+    },
+    {
+        "id": "Q4",
+        "question": "What is the model dimension d_model in the base Transformer?",
+        "expected_answer": "512",
+        "relevant_chunk_ids": [
+            "5f5c882f4d4d1c0b2d685a998b9125a8ec360dcbbb4bd374ac926408d640d696",
+            "422cf0240fdb684737796889394f3218e705f42e2a7d099f73ee5fad559b5a40",
+            "839abe11a80e531ea234ceccd7220650f99b50e9b61a161e1a381e95b02c3bce"
+        ]
+    },
+    {
+        "id": "Q5",
+        "question": "What is the inner dimension of the base Transformer's feed-forward network?",
+        "expected_answer": "2048",
+        "relevant_chunk_ids": [
+            "422cf0240fdb684737796889394f3218e705f42e2a7d099f73ee5fad559b5a40",
+            "c9511b836250870b5ca6cb4513649dd85bbb2536fd58230a5f1509ed8579f1cc",
+            "839abe11a80e531ea234ceccd7220650f99b50e9b61a161e1a381e95b02c3bce"
+        ]
+    },
+    {
+        "id": "Q6",
+        "question": "Which optimizer was used to train the Transformer?",
+        "expected_answer": "Adam optimizer",
+        "relevant_chunk_ids": [
+            "3a74a6a39a954d21f78c831a38a2139ad1f3723dacdb0f0c89a2068c879c3d2b"
+        ]
+    },
+    {
+        "id": "Q7",
+        "question": "How many learning rate warmup steps were used?",
+        "expected_answer": "4000 warmup steps",
+        "relevant_chunk_ids": [
+            "9e3493e786965729d3b4bea7cd0702c923f424aa964b40cb7870cc2f100faa8a"
+        ]
+    },
+    {
+        "id": "Q8",
+        "question": "What GPU hardware was used to train the Transformer models?",
+        "expected_answer": "8 NVIDIA P100 GPUs",
+        "relevant_chunk_ids": [
+            "e42bcc5906971ab41c41c9a5af540826623fdb5facab1b30f9e7dbb3ed9c8b40",
+            "184e37976b88774815557416defa3ab63842b52a895f88c172f4d4b0a0f7deb8",
+            "1803180c9115c32e8a0e6ea314e71f7e8b9ca260d0f0830f53c859a4ac33aee4"
+        ]
+    },
+    {
+        "id": "Q9",
+        "question": "Which mathematical functions are used for sinusoidal positional encoding?",
+        "expected_answer": "Sine and cosine functions of different frequencies",
+        "relevant_chunk_ids": [
+            "ffc1a61baf5abf5de87819b8fffa5c9985616e0d244c8c1c62022258e324f8cc",
+            "1171265c56041a9e1883f8cd671243d05650f240c9ec794415cf01fd29c13031"
+        ]
+    },
+    {
+        "id": "Q10",
+        "question": "What BLEU score did the big Transformer achieve on WMT 2014 English-to-German translation?",
+        "expected_answer": "28.4 BLEU",
+        "relevant_chunk_ids": [
+            "9e57990eb3bd9895b74cf0f7e4c5059a8ef2d537c26edf4a256b2d837d547ead",
+            "9bed4cad330bfa98064f91116e3d2e6144bc8d93f6a4e021a2edef2c36e62464",
+            "1803180c9115c32e8a0e6ea314e71f7e8b9ca260d0f0830f53c859a4ac33aee4"
+        ]
+    }
+]
