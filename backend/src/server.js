@@ -20,7 +20,7 @@ const startServer = async () => {
 
         server = app.listen(
             env.PORT,
-            "127.0.0.1",
+            "0.0.0.0",
             () => {
 
                 console.log(
