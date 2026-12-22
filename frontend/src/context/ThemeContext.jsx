@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { ThemeContext } from "./contexts";
 
-const THEME_STORAGE_KEY = "researchai_theme";
+const THEME_STORAGE_KEY = "researchpilot_theme";
 
 const getSystemTheme = () => {
-  if (typeof window === "undefined") return "dark";
+  if (typeof window === "undefined") return "light";
   return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 };
 
@@ -14,7 +14,7 @@ export const ThemeProvider = ({ children }) => {
     if (saved === "light" || saved === "dark" || saved === "system") {
       return saved;
     }
-    return "dark";
+    return "light";
   });
 
   const [systemTheme, setSystemTheme] = useState(getSystemTheme);

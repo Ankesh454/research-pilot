@@ -21,6 +21,18 @@ class Config:
         "openrouter/free"
     )
 
+    LLM_MAX_TOKENS = int(os.getenv("LLM_MAX_TOKENS", "3584"))
+
+    QUERY_REWRITE_MAX_TOKENS = int(os.getenv("QUERY_REWRITE_MAX_TOKENS", "640"))
+
+    LLM_TIMEOUT_SECONDS = int(os.getenv("LLM_TIMEOUT_SECONDS", "45"))
+
+    LLM_OVERALL_DEADLINE_SECONDS = int(os.getenv("LLM_OVERALL_DEADLINE_SECONDS", "75"))
+
+    CHAT_HISTORY_LIMIT = int(os.getenv("CHAT_HISTORY_LIMIT", "8"))
+
+    CHAT_HISTORY_MAX_CHARS = int(os.getenv("CHAT_HISTORY_MAX_CHARS", "6000"))
+
     EMBEDDING_MODEL = os.getenv(
         "EMBEDDING_MODEL",
         "all-MiniLM-L6-v2"

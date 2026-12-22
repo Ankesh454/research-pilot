@@ -7,11 +7,11 @@ import UploadedDocumentCard from "./UploadedDocumentCard";
 import {
   CloseIcon,
   FileTextIcon,
+  LogoIcon,
   MenuIcon,
   PanelRightIcon,
   PlusIcon,
   SendIcon,
-  SparklesIcon,
 } from "../ui/Icons";
 
 export default function ChatPanel({
@@ -26,6 +26,9 @@ export default function ChatPanel({
   onDismissUploadCard,
   onRemoveSelectedDocument,
   onSendMessage,
+  chatError = null,
+  onRetryMessage,
+  onDismissChatError,
   onCitationClick,
   activeCitationId,
   onOpenMobileSidebar,
@@ -92,9 +95,7 @@ export default function ChatPanel({
 
   const handleFileSelected = (event) => {
     const file = event.target.files?.[0];
-    if (file) {
-      onUploadFile?.(file);
-    }
+    if (file) onUploadFile?.(file);
     event.target.value = "";
   };
 
@@ -102,31 +103,29 @@ export default function ChatPanel({
     event.preventDefault();
     setIsDraggingFile(false);
     const file = event.dataTransfer?.files?.[0];
-    if (file) {
-      onUploadFile?.(file);
-    }
+    if (file) onUploadFile?.(file);
   };
 
   const renderComposer = (isCenteredWelcome = false) => (
     <form onSubmit={handleSubmit} className="w-full">
-      {/* Active Document Context Chips */}
+      {/* Selected Document Context Chips */}
       {selectedDocuments.length > 0 && (
         <div className="mb-2.5 flex flex-wrap items-center gap-2">
           {selectedDocuments.map((doc) => (
             <span
               key={doc._id}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-violet-400/25 bg-[var(--bg-surface)] px-3 py-1.5 text-[13px] font-medium text-[var(--text-primary)]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--accent-blue)] px-3 py-1 text-[12.5px] font-medium text-[var(--accent-blue-text)]"
             >
-              <FileTextIcon className="h-3.5 w-3.5 text-[var(--accent)]" />
-              <span className="max-w-[180px] truncate">{doc.fileName}</span>
+              <FileTextIcon className="h-3.5 w-3.5" />
+              <span className="max-w-[190px] truncate">{doc.fileName}</span>
               {!activeConversation && (
                 <button
                   type="button"
                   onClick={() => onRemoveSelectedDocument?.(doc._id)}
                   aria-label={`Remove ${doc.fileName}`}
-                  className="rounded-md p-0.5 text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
+                  className="rounded-full p-0.5 opacity-70 transition-opacity hover:opacity-100"
                 >
-                  <CloseIcon className="h-3.5 w-3.5" />
+                  <CloseIcon className="h-3 w-3" />
                 </button>
               )}
             </span>
@@ -134,8 +133,8 @@ export default function ChatPanel({
         </div>
       )}
 
-      {/* Glowing Modern Rounded Composer */}
-      <div className="relative rounded-[26px] border border-[var(--border-strong)] bg-[var(--bg-surface)]/95 p-4 shadow-[0_18px_50px_-16px_rgba(0,0,0,0.65)] backdrop-blur-xl transition-all duration-200 focus-within:border-violet-400/70 focus-within:shadow-[0_0_38px_-6px_rgba(167,139,250,0.45)]">
+      {/* Clean Minimal Editorial Composer */}
+      <div className="relative rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-3.5 shadow-[var(--shadow-soft)] transition-all duration-150 focus-within:border-[var(--text-primary)] focus-within:shadow-[var(--shadow-elevated)]">
         <input
           ref={fileInputRef}
           type="file"
@@ -157,32 +156,32 @@ export default function ChatPanel({
             isUploadingOrIndexing
               ? "Waiting for document indexing to complete..."
               : !activeConversation && selectedCount === 0
-              ? "Attach a PDF with + or select papers in Sources, then ask anything..."
+              ? "Attach a PDF or select papers in Sources, then ask anything..."
               : "Ask anything about your research papers..."
           }
-          className="max-h-48 w-full resize-none bg-transparent px-2 py-2 text-[17px] leading-relaxed text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none disabled:opacity-60"
+          className="max-h-48 w-full resize-none bg-transparent px-1.5 py-1 text-[15.5px] leading-relaxed text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none disabled:opacity-60"
         />
 
-        <div className="mt-2.5 flex items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-3">
-          <div className="flex items-center gap-2.5">
+        <div className="mt-2.5 flex items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-2.5">
+          <div className="flex items-center gap-2">
             <Tooltip label="Attach & index PDF (max 10 MiB)" position="top">
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
                 disabled={isUploadingOrIndexing}
                 aria-label="Upload PDF document"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] transition-all hover:border-violet-400/50 hover:bg-[var(--accent-soft)] hover:text-[var(--text-primary)] disabled:opacity-50"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] disabled:opacity-45"
               >
-                <PlusIcon className="h-5 w-5" />
+                <PlusIcon className="h-4 w-4" />
               </button>
             </Tooltip>
 
             <button
               type="button"
               onClick={onToggleSources}
-              className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 py-2 text-[14px] font-medium text-[var(--text-secondary)] transition-all hover:border-violet-400/50 hover:text-[var(--text-primary)]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1 text-[13px] font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
             >
-              <FileTextIcon className="h-4 w-4 text-[var(--accent)]" />
+              <FileTextIcon className="h-3.5 w-3.5" />
               <span>
                 {selectedCount > 0
                   ? `${selectedCount} ${selectedCount === 1 ? "paper" : "papers"}`
@@ -192,7 +191,7 @@ export default function ChatPanel({
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="hidden text-[13px] text-[var(--text-muted)] sm:inline">
+            <span className="hidden text-[12px] text-[var(--text-muted)] sm:inline">
               {question.length}/2000
             </span>
             <Tooltip label="Send question (Enter)" position="top">
@@ -200,12 +199,12 @@ export default function ChatPanel({
                 type="submit"
                 disabled={!canSend}
                 aria-label="Send question"
-                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-tr from-violet-600 to-violet-400 text-white shadow-[0_6px_20px_-4px_rgba(139,92,246,0.65)] transition-all duration-150 hover:scale-105 hover:brightness-110 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-surface)] disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none disabled:hover:scale-100"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] transition-all duration-150 hover:bg-[var(--btn-primary-hover)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-strong)] disabled:cursor-not-allowed disabled:opacity-35"
               >
                 {isSending ? (
-                  <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                  <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
                 ) : (
-                  <SendIcon className="h-5 w-5" />
+                  <SendIcon className="h-4 w-4" />
                 )}
               </button>
             </Tooltip>
@@ -225,10 +224,9 @@ export default function ChatPanel({
       onDrop={handleDrop}
       className="relative flex min-w-0 flex-1 flex-col bg-[var(--bg-primary)]"
     >
-      {/* Drag-and-drop overlay */}
       {isDraggingFile && (
-        <div className="pointer-events-none fixed inset-0 z-40 flex items-center justify-center bg-black/60 backdrop-blur-xs">
-          <div className="rounded-2xl border-2 border-dashed border-violet-400 bg-[var(--bg-surface)] px-8 py-6 text-center shadow-2xl">
+        <div className="pointer-events-none fixed inset-0 z-40 flex items-center justify-center bg-black/45 backdrop-blur-xs">
+          <div className="rounded-2xl border-2 border-dashed border-[var(--border-strong)] bg-[var(--bg-surface)] px-8 py-6 text-center shadow-[var(--shadow-elevated)]">
             <p className="text-base font-semibold text-[var(--text-primary)]">
               Drop PDF to upload and index
             </p>
@@ -240,77 +238,63 @@ export default function ChatPanel({
       )}
 
       {/* Minimal Top Bar */}
-      <header className="flex h-16 shrink-0 items-center justify-between border-b border-[var(--border-subtle)] px-4 sm:px-6">
+      <header className="flex h-16 shrink-0 items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-primary)]/90 px-4 backdrop-blur-md sm:px-6">
         <div className="flex min-w-0 items-center gap-3">
           <button
             type="button"
             onClick={onOpenMobileSidebar}
             aria-label="Open navigation sidebar"
-            className="rounded-xl p-2 text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)] lg:hidden"
+            className="rounded-lg p-2 text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)] lg:hidden"
           >
             <MenuIcon className="h-5 w-5" />
           </button>
 
-          <div className="min-w-0">
-            <h1 className="truncate text-base font-semibold text-[var(--text-primary)]">
-              {activeConversation?.title || "Research Workspace"}
-            </h1>
-          </div>
+          <h1 className="truncate text-[15px] font-semibold text-[var(--text-primary)]">
+            {activeConversation?.title || "Research Workspace"}
+          </h1>
         </div>
 
-        <div className="flex items-center gap-2">
-          <Tooltip label={isSourcesOpen ? "Hide sources panel" : "Show sources panel"} position="left">
-            <button
-              type="button"
-              onClick={onToggleSources}
-              aria-label={isSourcesOpen ? "Hide sources panel" : "Show sources panel"}
-              className={`inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-sm font-medium transition-all ${
-                isSourcesOpen
-                  ? "border-violet-400/50 bg-[var(--accent-soft)] text-[var(--accent)]"
-                  : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
-              }`}
-            >
-              <PanelRightIcon className="h-4 w-4" />
-              <span className="hidden sm:inline">Sources</span>
-            </button>
-          </Tooltip>
-        </div>
+        <Tooltip label={isSourcesOpen ? "Hide sources" : "Show sources"} position="left">
+          <button
+            type="button"
+            onClick={onToggleSources}
+            aria-label={isSourcesOpen ? "Hide sources panel" : "Show sources panel"}
+            className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[13.5px] font-medium transition-colors ${
+              isSourcesOpen
+                ? "border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-[var(--shadow-soft)]"
+                : "border-[var(--border-subtle)] bg-transparent text-[var(--text-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)]"
+            }`}
+          >
+            <PanelRightIcon className="h-4 w-4" />
+            <span className="hidden sm:inline">Sources</span>
+          </button>
+        </Tooltip>
       </header>
 
-      {/* Main Content Area */}
+      {/* Main Content */}
       {isLoadingMessages ? (
-        <div className="flex-1 overflow-y-auto px-4 py-8 sm:px-6">
+        <div className="flex-1 overflow-y-auto px-4 py-8 sm:px-8">
           <div className="mx-auto max-w-3xl space-y-5">
             <div className="flex justify-end">
-              <Skeleton className="h-12 w-64 rounded-2xl" />
+              <Skeleton className="h-11 w-64 rounded-2xl" />
             </div>
-            <div className="flex items-start gap-4">
-              <Skeleton className="h-9 w-9 shrink-0 rounded-xl" />
-              <Skeleton className="h-32 w-full rounded-2xl" />
+            <div className="flex items-start gap-3.5">
+              <Skeleton className="h-8 w-8 shrink-0 rounded-lg" />
+              <Skeleton className="h-28 w-full rounded-2xl" />
             </div>
           </div>
         </div>
       ) : messages.length === 0 ? (
-        /* Welcome Screen inspired by reference image */
-        <div className="relative flex flex-1 flex-col items-center justify-center overflow-y-auto px-4 py-10 sm:px-8">
-          {/* Ambient radial glow + dot grid */}
-          <div className="pointer-events-none absolute inset-0 overflow-hidden">
-            <div className="bg-ambient-dots absolute top-1/2 left-1/2 h-[380px] w-[520px] -translate-x-1/2 -translate-y-[68%] opacity-60 [mask-image:radial-gradient(ellipse_at_center,black_25%,transparent_72%)]" />
-            <div className="absolute top-1/3 left-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet-500/15 blur-3xl" />
-          </div>
-
-          <div className="animate-fade-in-up relative z-10 flex w-full max-w-3xl flex-col items-center text-center">
-            {/* Metallic / Glass AI Orb */}
-            <div className="ai-orb animate-orb-float mb-6 h-16 w-16 rounded-full" />
-
-            <h2 className="text-4xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-[46px] sm:leading-[1.12]">
-              Your Research Starts Here.
+        /* Editorial Welcome Screen (no floating orb, no heavy glow) */
+        <div className="flex flex-1 flex-col items-center justify-center overflow-y-auto px-4 py-10 sm:px-8">
+          <div className="animate-fade-in-up flex w-full max-w-3xl flex-col items-center text-center">
+            <h2 className="font-serif-display text-[44px] leading-[1.06] text-[var(--text-primary)] sm:text-[58px]">
+              Your next discovery starts here.
             </h2>
-            <p className="mt-3 max-w-2xl text-[18px] leading-relaxed text-[var(--text-secondary)]">
-              Explore documents, discover insights, and ask better questions.
+            <p className="mt-3 max-w-xl text-[16px] leading-relaxed text-[var(--text-secondary)]">
+              Upload your PDFs, select documents, and ask questions grounded directly in your sources.
             </p>
 
-            {/* Uploaded document status card if active */}
             {uploadState && (
               <div className="mt-6 w-full text-left">
                 <UploadedDocumentCard
@@ -321,11 +305,9 @@ export default function ChatPanel({
               </div>
             )}
 
-            {/* Centered Premium Chat Composer */}
             <div className="mt-8 w-full text-left">{renderComposer(true)}</div>
 
-            {/* Suggested Research Prompts */}
-            <div className="mt-6 w-full">
+            <div className="mt-5 w-full">
               <SuggestedQuestions
                 onSelect={handleSuggestionClick}
                 disabled={isSending || isUploadingOrIndexing}
@@ -334,9 +316,8 @@ export default function ChatPanel({
           </div>
         </div>
       ) : (
-        /* Active Conversation Layout */
         <>
-          <div className="flex-1 overflow-y-auto px-4 py-6 sm:px-8">
+          <div className="flex-1 overflow-y-auto px-4 py-7 sm:px-8">
             <div className="mx-auto max-w-3xl space-y-6">
               {uploadState && (
                 <UploadedDocumentCard
@@ -356,26 +337,57 @@ export default function ChatPanel({
               ))}
 
               {isSending && (
-                <div className="animate-fade-in-up flex items-start gap-4">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-violet-400/25 bg-[var(--accent-soft)] text-[var(--accent)]">
-                    <SparklesIcon className="h-4 w-4" />
+                <div className="animate-fade-in-up flex items-start gap-3.5">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)]">
+                    <LogoIcon className="h-4 w-4" />
                   </div>
-                  <div className="flex items-center gap-3 pt-2 text-[15px] text-[var(--text-secondary)]">
+                  <div className="flex items-center gap-3 pt-1.5 text-[14.5px] text-[var(--text-secondary)]">
                     <div className="flex items-center gap-1.5">
                       <span
-                        className="animate-pulse-dot h-2 w-2 rounded-full bg-[var(--accent)]"
+                        className="animate-pulse-dot h-1.5 w-1.5 rounded-full bg-[var(--text-primary)]"
                         style={{ animationDelay: "0ms" }}
                       />
                       <span
-                        className="animate-pulse-dot h-2 w-2 rounded-full bg-[var(--accent)]"
+                        className="animate-pulse-dot h-1.5 w-1.5 rounded-full bg-[var(--text-primary)]"
                         style={{ animationDelay: "180ms" }}
                       />
                       <span
-                        className="animate-pulse-dot h-2 w-2 rounded-full bg-[var(--accent)]"
+                        className="animate-pulse-dot h-1.5 w-1.5 rounded-full bg-[var(--text-primary)]"
                         style={{ animationDelay: "360ms" }}
                       />
                     </div>
-                    <span>Searching papers and synthesizing answer...</span>
+                    <span>Searching papers and preparing your answer...</span>
+                  </div>
+                </div>
+              )}
+
+              {chatError && !isSending && (
+                <div
+                  className="animate-fade-in-up flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-red-500/25 bg-red-500/[0.06] px-4 py-3.5 text-sm text-[var(--error)]"
+                  role="alert"
+                >
+                  <div className="min-w-0 flex-1">
+                    <p className="font-semibold">Failed to generate answer</p>
+                    <p className="mt-0.5 text-[13.5px] opacity-90 break-words">
+                      {chatError.message}
+                    </p>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={onRetryMessage}
+                      className="rounded-full border border-red-500/35 bg-[var(--bg-surface)] px-3.5 py-1.5 text-[13px] font-medium text-[var(--error)] transition-colors hover:bg-red-500/10"
+                    >
+                      Retry
+                    </button>
+                    <button
+                      type="button"
+                      onClick={onDismissChatError}
+                      aria-label="Dismiss error"
+                      className="rounded-lg p-1.5 opacity-75 transition-opacity hover:opacity-100"
+                    >
+                      <CloseIcon className="h-4 w-4" />
+                    </button>
                   </div>
                 </div>
               )}

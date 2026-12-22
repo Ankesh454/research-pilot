@@ -26,6 +26,18 @@ const envSchema = z.object({
         .positive()
         .default(120000),
 
+    CHAT_HISTORY_LIMIT: z.coerce.number()
+        .int()
+        .min(0)
+        .max(20)
+        .default(8),
+
+    CHAT_HISTORY_MAX_CHARS: z.coerce.number()
+        .int()
+        .min(500)
+        .max(20000)
+        .default(6000),
+
     AI_SERVICE_API_KEY: z.string().min(1),
         
     MONGODB_URI: z.string()

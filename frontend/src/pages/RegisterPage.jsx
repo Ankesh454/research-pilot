@@ -10,8 +10,10 @@ import Tooltip from "../components/ui/Tooltip";
 import {
   EyeIcon,
   EyeOffIcon,
+  FileTextIcon,
   LogoIcon,
   MoonIcon,
+  SparklesIcon,
   SunIcon,
 } from "../components/ui/Icons";
 
@@ -33,7 +35,6 @@ export default function RegisterPage() {
     return <Navigate to="/workspace" replace />;
   }
 
-  // Match backend User model constraints: name 2-100 chars, email <= 254, password >= 8
   const validate = () => {
     const nextErrors = {};
     const trimmedName = name.trim();
@@ -91,36 +92,59 @@ export default function RegisterPage() {
 
   return (
     <div className="grid min-h-dvh w-full bg-[var(--bg-primary)] text-[var(--text-primary)] lg:grid-cols-2">
-      {/* Left Ambient Brand Panel */}
-      <div className="relative hidden flex-col justify-between overflow-hidden border-r border-[var(--border-subtle)] bg-[#070710] p-12 text-[#f4f4f8] lg:flex">
-        <div className="pointer-events-none absolute inset-0">
-          <div className="bg-ambient-dots absolute top-1/2 left-1/2 h-[420px] w-[480px] -translate-x-1/2 -translate-y-1/2 opacity-50 [mask-image:radial-gradient(ellipse_at_center,black_25%,transparent_72%)]" />
-          <div className="absolute top-1/2 left-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet-500/15 blur-3xl" />
-        </div>
-
-        <Link to="/" className="relative z-10 flex items-center gap-2.5 font-semibold">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-violet-400/30 bg-violet-500/15 text-violet-300">
+      {/* Left Editorial Pastel Panel */}
+      <div className="rp-pastel-hero relative hidden flex-col justify-between border-r border-[var(--border-subtle)] p-12 lg:flex">
+        <Link to="/" className="flex items-center gap-2.5 text-[var(--text-primary)]">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)]">
             <LogoIcon className="h-4 w-4" />
           </span>
-          <span className="text-lg tracking-tight">ResearchAI</span>
+          <span className="text-[16px] font-semibold tracking-tight">Research Pilot</span>
         </Link>
 
-        <div className="relative z-10 max-w-md space-y-6">
-          <div className="ai-orb animate-orb-float h-16 w-16 rounded-full" />
-          <h2 className="text-[34px] leading-tight font-semibold tracking-tight text-white">
-            Turn dense PDFs into a cited knowledge base.
+        <div className="max-w-md space-y-6">
+          <h2 className="font-serif-display text-[48px] leading-[1.06] text-[var(--text-primary)]">
+            A smarter way to research.
           </h2>
-          <p className="text-base leading-relaxed text-[#a6a6b5]">
-            Upload your papers once, ask cross-document questions, and verify every answer with page-level excerpts.
+          <p className="text-[15.5px] leading-relaxed text-[var(--text-secondary)]">
+            Upload PDFs once, ask cross-document questions, and inspect exact passages with page-level attribution.
           </p>
+
+          <div className="space-y-3 pt-2">
+            <div className="flex items-center gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/90 p-3.5 shadow-[var(--shadow-soft)]">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-lavender)] text-[var(--accent-lavender-text)]">
+                <FileTextIcon className="h-4 w-4" />
+              </span>
+              <div className="min-w-0">
+                <p className="truncate text-[13.5px] font-medium text-[var(--text-primary)]">
+                  PDFs up to 10 MiB
+                </p>
+                <p className="text-[12px] text-[var(--text-muted)]">
+                  Automatic page parsing and indexing
+                </p>
+              </div>
+            </div>
+            <div className="ml-6 flex items-center gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/90 p-3.5 shadow-[var(--shadow-soft)]">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-blue)] text-[var(--accent-blue-text)]">
+                <SparklesIcon className="h-4 w-4" />
+              </span>
+              <div className="min-w-0">
+                <p className="truncate text-[13.5px] font-medium text-[var(--text-primary)]">
+                  Multi-paper Conversations
+                </p>
+                <p className="text-[12px] text-[var(--text-muted)]">
+                  Saved history with source excerpts
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <p className="relative z-10 text-[13px] text-[#858598]">
-          Supports PDFs up to 10 MiB · Scoped multi-paper conversations
+        <p className="text-[12.5px] text-[var(--text-muted)]">
+          Private per-user storage · Secure cookie sessions
         </p>
       </div>
 
-      {/* Right Form Panel */}
+      {/* Right Minimal Form Panel */}
       <div className="relative flex flex-col items-center justify-center px-5 py-12 sm:px-10">
         <div className="absolute top-5 right-5">
           <Tooltip
@@ -131,7 +155,7 @@ export default function RegisterPage() {
               type="button"
               onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
               aria-label="Toggle color theme"
-              className="rounded-xl p-2.5 text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
+              className="rounded-full p-2.5 text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
             >
               {resolvedTheme === "dark" ? (
                 <SunIcon className="h-4 w-4" />
@@ -142,18 +166,18 @@ export default function RegisterPage() {
           </Tooltip>
         </div>
 
-        <div className="animate-fade-in-up w-full max-w-md rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-8 shadow-2xl sm:p-10">
-          <div className="mb-7 lg:hidden">
-            <Link to="/" className="inline-flex items-center gap-2.5 font-semibold">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-violet-400/30 bg-[var(--accent-soft)] text-[var(--accent)]">
+        <div className="animate-fade-in-up w-full max-w-sm">
+          <div className="mb-8 lg:hidden">
+            <Link to="/" className="inline-flex items-center gap-2.5 text-[var(--text-primary)]">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)]">
                 <LogoIcon className="h-4 w-4" />
               </span>
-              <span className="text-lg">ResearchAI</span>
+              <span className="text-[16px] font-semibold tracking-tight">Research Pilot</span>
             </Link>
           </div>
 
-          <h1 className="text-[28px] font-semibold tracking-tight text-[var(--text-primary)]">
-            Create an account
+          <h1 className="font-serif-display text-[40px] leading-tight text-[var(--text-primary)]">
+            Create your account
           </h1>
           <p className="mt-1.5 text-[15px] text-[var(--text-secondary)]">
             Start organizing and querying your research papers.
@@ -161,14 +185,14 @@ export default function RegisterPage() {
 
           {formError && (
             <div
-              className="mt-5 rounded-xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-sm text-[var(--error)]"
+              className="mt-5 rounded-xl border border-red-500/25 bg-red-500/[0.06] px-4 py-3 text-[13.5px] text-[var(--error)]"
               role="alert"
             >
               {formError}
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="mt-6 space-y-5" noValidate>
+          <form onSubmit={handleSubmit} className="mt-7 space-y-4" noValidate>
             <Input
               id="register-name"
               type="text"
@@ -229,16 +253,16 @@ export default function RegisterPage() {
               }
             />
 
-            <Button type="submit" className="w-full" size="lg" isLoading={isSubmitting}>
+            <Button type="submit" className="mt-2 w-full" size="lg" isLoading={isSubmitting}>
               {isSubmitting ? "Creating account..." : "Create account"}
             </Button>
           </form>
 
-          <p className="mt-6 text-center text-sm text-[var(--text-secondary)]">
+          <p className="mt-7 text-center text-[14px] text-[var(--text-secondary)]">
             Already have an account?{" "}
             <Link
               to="/login"
-              className="font-semibold text-[var(--accent)] hover:underline"
+              className="font-semibold text-[var(--text-primary)] underline underline-offset-4 hover:opacity-80"
             >
               Sign in
             </Link>

@@ -6,9 +6,60 @@ import ApiError from "../utils/ApiError.js";
 import Document from "../models/document.model.js";
 import Message from "../models/message.model.js";
 
+import { env } from "../config/env.js";
 import {
     askResearchQuestion
 } from "../services/chat.service.js";
+
+/**
+ * Fetch a bounded window of recent messages from the authenticated user's
+ * current conversation in chronological order, staying within a character budget.
+ */
+const buildConversationHistory = async (userId, conversationId) => {
+    if (env.CHAT_HISTORY_LIMIT <= 0) {
+        return [];
+    }
+
+    const recentMessages = await Message.find({
+        userId,
+        conversationId
+    })
+        .sort({ createdAt: -1, _id: -1 })
+        .limit(env.CHAT_HISTORY_LIMIT)
+        .select("role content")
+        .lean();
+
+    if (!recentMessages.length) {
+        return [];
+    }
+
+    const selected = [];
+    let totalChars = 0;
+
+    // Walk newest -> oldest so the most recent turns are preserved first
+    for (const msg of recentMessages) {
+        if (
+            (msg.role !== "user" && msg.role !== "assistant") ||
+            typeof msg.content !== "string" ||
+            !msg.content.trim()
+        ) {
+            continue;
+        }
+
+        const trimmedContent = msg.content.trim().slice(0, 2000);
+        if (totalChars + trimmedContent.length > env.CHAT_HISTORY_MAX_CHARS && selected.length > 0) {
+            break;
+        }
+
+        selected.push({
+            role: msg.role,
+            content: trimmedContent
+        });
+        totalChars += trimmedContent.length;
+    }
+
+    return selected.reverse();
+};
 
 import {
     getOwnedConversation
@@ -75,7 +126,16 @@ export const chat = asyncHandler(
             );
 
 
-        // 3. Generate answer using RAG
+        // 3. Load bounded history strictly from this owned conversation
+
+        const conversationHistory =
+            await buildConversationHistory(
+                userId,
+                conversation._id
+            );
+
+
+        // 4. Generate answer using Conversational RAG
 
         const startTime = Date.now();
 
@@ -84,7 +144,8 @@ export const chat = asyncHandler(
             userId,
             documentIds,
             top_k,
-            requestId
+            requestId,
+            conversationHistory
         );
 
         const latencyMs =
@@ -194,7 +255,16 @@ export const chat = asyncHandler(
             retrievedChunks:
                 result.retrieved_chunks,
 
-            latencyMs
+            model:
+                result.model || null,
+
+            latencyMs,
+
+            finishReason:
+                result.finish_reason || null,
+
+            isTruncated:
+                Boolean(result.is_truncated)
 
         });
 

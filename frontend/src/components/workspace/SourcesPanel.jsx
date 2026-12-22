@@ -22,7 +22,6 @@ export default function SourcesPanel({
   const [activeTab, setActiveTab] = useState("documents");
   const citationRefs = useRef({});
 
-  // Automatically switch to Citations tab when a citation reference is clicked
   const effectiveTab = activeCitationId ? "citations" : activeTab;
 
   useEffect(() => {
@@ -52,16 +51,16 @@ export default function SourcesPanel({
     >
       {/* Header + Tabs */}
       <div className="flex h-16 shrink-0 items-center justify-between border-b border-[var(--border-subtle)] px-4">
-        <div className="flex items-center gap-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1">
+        <div className="flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1">
           <button
             type="button"
             onClick={() => {
               onSelectCitation?.(null);
               setActiveTab("documents");
             }}
-            className={`rounded-lg px-3 py-1.5 text-[13px] font-medium transition-all ${
+            className={`rounded-full px-3 py-1 text-[12.5px] font-medium transition-all ${
               effectiveTab === "documents"
-                ? "bg-[var(--bg-elevated)] text-[var(--text-primary)] shadow-sm"
+                ? "bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)]"
                 : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
             }`}
           >
@@ -70,9 +69,9 @@ export default function SourcesPanel({
           <button
             type="button"
             onClick={() => setActiveTab("citations")}
-            className={`rounded-lg px-3 py-1.5 text-[13px] font-medium transition-all ${
+            className={`rounded-full px-3 py-1 text-[12.5px] font-medium transition-all ${
               effectiveTab === "citations"
-                ? "bg-[var(--bg-elevated)] text-[var(--text-primary)] shadow-sm"
+                ? "bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)]"
                 : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
             }`}
           >
@@ -85,30 +84,30 @@ export default function SourcesPanel({
             type="button"
             onClick={onClose}
             aria-label="Close sources panel"
-            className="rounded-xl p-1.5 text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
+            className="rounded-lg p-1.5 text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)]"
           >
             <CloseIcon className="h-4 w-4" />
           </button>
         </Tooltip>
       </div>
 
-      {/* Tab Content */}
+      {/* Content */}
       <div className="flex-1 overflow-y-auto p-4">
         {effectiveTab === "documents" ? (
           <div className="space-y-3.5">
             <div className="flex items-center justify-between">
-              <p className="text-[13px] font-medium text-[var(--text-secondary)]">
+              <p className="text-[12.5px] font-medium text-[var(--text-secondary)]">
                 {isLockedToConversation
                   ? "Scoped to this conversation"
                   : "Select indexed papers (max 50)"}
               </p>
 
               {!isLockedToConversation && indexedDocs.length > 0 && (
-                <div className="flex items-center gap-3 text-[13px]">
+                <div className="flex items-center gap-3 text-[12.5px]">
                   <button
                     type="button"
                     onClick={onSelectAllDocuments}
-                    className="font-medium text-[var(--accent)] hover:underline"
+                    className="font-medium text-[var(--text-primary)] hover:underline"
                   >
                     All
                   </button>
@@ -124,34 +123,34 @@ export default function SourcesPanel({
             </div>
 
             {isLockedToConversation && (
-              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 text-[13px] leading-relaxed text-[var(--text-secondary)]">
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 text-[12.5px] leading-relaxed text-[var(--text-secondary)]">
                 Paper scope is fixed for active conversations.{" "}
                 <button
                   type="button"
                   onClick={onNewChat}
-                  className="font-semibold text-[var(--accent)] hover:underline"
+                  className="font-semibold text-[var(--text-primary)] underline underline-offset-2"
                 >
                   Start a new chat
                 </button>{" "}
-                to query a different selection.
+                to change papers.
               </div>
             )}
 
             {displayedDocs.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-[var(--border-strong)] p-6 text-center">
-                <FileTextIcon className="mx-auto h-7 w-7 text-[var(--text-muted)]" />
-                <p className="mt-2.5 text-sm text-[var(--text-secondary)]">
+              <div className="rounded-2xl border border-dashed border-[var(--border-strong)] bg-[var(--bg-surface)]/50 p-6 text-center">
+                <FileTextIcon className="mx-auto h-6 w-6 text-[var(--text-muted)]" />
+                <p className="mt-2.5 text-[13.5px] text-[var(--text-secondary)]">
                   No indexed papers available.
                 </p>
                 <Link to="/documents" className="mt-4 inline-block">
                   <Button size="sm" variant="outline">
-                    <PlusIcon className="h-4 w-4" />
+                    <PlusIcon className="h-3.5 w-3.5" />
                     <span>Upload PDF</span>
                   </Button>
                 </Link>
               </div>
             ) : (
-              <ul className="space-y-2.5">
+              <ul className="space-y-2">
                 {displayedDocs.map((doc) => {
                   const isChecked =
                     isLockedToConversation || selectedDocIds.includes(doc._id);
@@ -165,24 +164,24 @@ export default function SourcesPanel({
                           isLockedToConversation ? "cursor-default" : "cursor-pointer"
                         } ${
                           isChecked
-                            ? "border-violet-400/45 bg-[var(--accent-soft)]"
+                            ? "border-[var(--border-strong)] bg-[var(--accent-blue)]"
                             : "border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)]"
                         }`}
                       >
                         <span
                           className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors ${
                             isChecked
-                              ? "border-violet-400 bg-violet-500 text-white"
+                              ? "border-[var(--btn-primary-bg)] bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)]"
                               : "border-[var(--border-strong)] bg-transparent"
                           }`}
                         >
                           {isChecked && <CheckIcon className="h-3 w-3" />}
                         </span>
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-sm font-medium text-[var(--text-primary)]">
+                          <p className="truncate text-[13.5px] font-medium text-[var(--text-primary)]">
                             {doc.fileName}
                           </p>
-                          <p className="mt-0.5 text-[13px] text-[var(--text-muted)]">
+                          <p className="mt-0.5 text-[12px] text-[var(--text-muted)]">
                             {doc.totalPages || 0} pages · {doc.totalChunks || 0} chunks ·{" "}
                             {formatFileSize(doc.fileSize)}
                           </p>
@@ -197,8 +196,8 @@ export default function SourcesPanel({
         ) : (
           <div className="space-y-3">
             {citations.length === 0 ? (
-              <p className="py-12 text-center text-sm text-[var(--text-muted)]">
-                Click any [S1] citation reference in an assistant answer to inspect its source passage here.
+              <p className="py-12 text-center text-[13.5px] text-[var(--text-muted)]">
+                Click any [S1] citation reference in an answer to inspect its source passage here.
               </p>
             ) : (
               citations.map((citation) => {
@@ -217,40 +216,40 @@ export default function SourcesPanel({
                     onClick={() => onSelectCitation?.(citation.citationId)}
                     className={`cursor-pointer rounded-2xl border p-4 transition-all ${
                       isSelected
-                        ? "border-violet-400 bg-[var(--bg-elevated)] ring-2 ring-violet-400/20"
+                        ? "border-[var(--text-primary)] bg-[var(--bg-surface)] shadow-[var(--shadow-soft)]"
                         : "border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)]"
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center rounded-md bg-[var(--accent-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--accent)]">
+                      <span className="inline-flex items-center rounded-md bg-[var(--accent-blue)] px-2 py-0.5 text-[12px] font-semibold text-[var(--accent-blue-text)]">
                         [{citation.citationId}]
                       </span>
                       {scorePct !== null && (
-                        <span className="text-[13px] font-medium text-[var(--success)]">
+                        <span className="text-[12px] font-medium text-[var(--success)]">
                           {scorePct}% match
                         </span>
                       )}
                     </div>
 
                     {scorePct !== null && (
-                      <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-primary)]">
+                      <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-black/[0.06] dark:bg-white/[0.08]">
                         <div
-                          className="h-full rounded-full bg-[var(--success)] transition-all"
+                          className="h-full rounded-full bg-emerald-600 transition-all dark:bg-emerald-400"
                           style={{ width: `${Math.min(100, Math.max(0, scorePct))}%` }}
                         />
                       </div>
                     )}
 
-                    <p className="mt-3 truncate text-sm font-semibold text-[var(--text-primary)]">
+                    <p className="mt-3 truncate text-[13.5px] font-semibold text-[var(--text-primary)]">
                       {citation.fileName}
                     </p>
                     {citation.pageNumber && (
-                      <p className="text-[13px] text-[var(--text-muted)]">
+                      <p className="text-[12px] text-[var(--text-muted)]">
                         Page {citation.pageNumber}
                       </p>
                     )}
 
-                    <p className="mt-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-3 text-sm leading-relaxed text-[var(--text-secondary)] whitespace-pre-wrap">
+                    <p className="mt-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-3 text-[13px] leading-relaxed text-[var(--text-secondary)] whitespace-pre-wrap">
                       {citation.content}
                     </p>
                   </div>

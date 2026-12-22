@@ -1,199 +1,192 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
-import { useTheme } from "../hooks/useTheme";
-import Button from "../components/ui/Button";
-import Tooltip from "../components/ui/Tooltip";
+import RevealOnScroll from "../components/landing/RevealOnScroll";
+import {
+  ConversationIllustration,
+  ManagementIllustration,
+  RetrievalIllustration,
+} from "../components/landing/FeatureIllustrations";
+import {
+  DarkWorkspaceShowcase,
+  LightWorkspaceShowcase,
+} from "../components/landing/LandingShowcase";
 import {
   ArrowRightIcon,
-  BookOpenIcon,
   FileTextIcon,
   LogoIcon,
-  MessageIcon,
-  MoonIcon,
+  PlusIcon,
   SearchIcon,
+  SendIcon,
   SparklesIcon,
-  SunIcon,
+  UploadIcon,
 } from "../components/ui/Icons";
 
-const PREVIEW_SCENARIOS = [
-  {
-    id: "methodology",
-    label: "Methodology",
-    question: "How does multi-head attention improve representation capacity?",
-    answerParts: [
-      "Multi-head attention projects queries, keys, and values into parallel subspaces, allowing the model to jointly attend to information from different representation subspaces at different positions ",
-      { citationId: "S1" },
-      ". Each head captures distinct syntactic or semantic dependencies before concatenation ",
-      { citationId: "S2" },
-      ".",
-    ],
-    sources: [
-      {
-        citationId: "S1",
-        fileName: "attention_is_all_you_need.pdf",
-        pageNumber: 4,
-        similarityScore: 0.91,
-        content:
-          "Multi-head attention allows the model to jointly attend to information from different representation subspaces at different positions.",
-      },
-      {
-        citationId: "S2",
-        fileName: "transformer_survey.pdf",
-        pageNumber: 12,
-        similarityScore: 0.84,
-        content:
-          "Projecting Q, K, and V with learned linear projections enables specialized heads for local syntax and long-range coreference.",
-      },
-    ],
-  },
-  {
-    id: "limitations",
-    label: "Limitations",
-    question: "What limitations do the authors note for dense retrieval?",
-    answerParts: [
-      "Dense bi-encoder embeddings can underperform on rare domain acronyms or exact numerical tables unless paired with clear page-level attribution ",
-      { citationId: "S1" },
-      ". Direct inspection of retrieved excerpts helps researchers verify edge cases ",
-      { citationId: "S2" },
-      ".",
-    ],
-    sources: [
-      {
-        citationId: "S1",
-        fileName: "dense_retrieval_limits.pdf",
-        pageNumber: 9,
-        similarityScore: 0.87,
-        content:
-          "Out-of-vocabulary scientific identifiers and dense numerical tables remain challenging for general-purpose sentence embeddings.",
-      },
-      {
-        citationId: "S2",
-        fileName: "human_ai_citation_ux.pdf",
-        pageNumber: 5,
-        similarityScore: 0.81,
-        content:
-          "Inline source badges linked to original passage excerpts significantly reduce verification time during literature review.",
-      },
-    ],
-  },
-];
-
-const WORKFLOW_STEPS = [
-  {
-    step: "01",
-    title: "Upload & Index PDFs",
-    description:
-      "Drop research papers up to 10 MiB. ResearchAI extracts pages, chunks text, and indexes embeddings for fast retrieval.",
-    icon: FileTextIcon,
-  },
-  {
-    step: "02",
-    title: "Automatic Chat Handoff",
-    description:
-      "As soon as your PDF is indexed, you are taken straight into the research workspace with the document attached.",
-    icon: BookOpenIcon,
-  },
-  {
-    step: "03",
-    title: "Verify Page Citations",
-    description:
-      "Every answer highlights inline [S1] references linked to the exact filename, page number, and similarity score.",
-    icon: SearchIcon,
-  },
-];
+const GITHUB_URL = "https://github.com";
 
 const FEATURES = [
   {
-    title: "Multi-Document RAG",
-    description: "Synthesize findings across up to 50 indexed papers in one conversation.",
-    icon: SparklesIcon,
+    title: "Intelligent Document Retrieval",
+    description:
+      "Every question retrieves the most relevant passages from your indexed PDFs using vector similarity search—grounded directly in your source material.",
+    surfaceClass: "bg-[#fae5d8] text-[#4a2618] border-[#efcfbc]",
+    Illustration: RetrievalIllustration,
+    featured: true,
   },
   {
-    title: "Page-Level Citations",
-    description: "Inspect the exact retrieved passage and cosine similarity score.",
-    icon: SearchIcon,
+    title: "AI-Powered Conversations",
+    description:
+      "Ask follow-up questions in natural language and receive clear, structured explanations with clickable page citations.",
+    surfaceClass: "bg-[#f4f3f1] text-[#222224] border-[#e8e6e2]",
+    Illustration: ConversationIllustration,
+    featured: false,
   },
   {
-    title: "Persistent History",
-    description: "Reopen past research sessions with saved messages and citations.",
-    icon: MessageIcon,
-  },
-  {
-    title: "Private Library",
-    description: "User-isolated storage with HTTP-only cookie authentication.",
-    icon: FileTextIcon,
+    title: "Seamless Document Management",
+    description:
+      "Upload PDFs, track indexing status, filter your library, and jump straight into a scoped conversation with a single click.",
+    surfaceClass: "bg-[#f2f3f7] text-[#1f2430] border-[#e3e6ee]",
+    Illustration: ManagementIllustration,
+    featured: false,
   },
 ];
 
+function UploadVisual() {
+  return (
+    <div className="rounded-[20px] border border-black/[0.07] bg-[#faf7f4] p-6 shadow-[0_20px_50px_-24px_rgba(0,0,0,0.12)] sm:p-8">
+      <div className="rounded-2xl border-2 border-dashed border-[#e2cec2] bg-white px-6 py-8 text-center">
+        <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-[#fae5d8] text-[#6d3822]">
+          <UploadIcon className="h-5 w-5" />
+        </span>
+        <p className="mt-4 text-[14px] font-medium text-zinc-900">
+          Drop your research PDF here
+        </p>
+        <p className="mt-1 text-[12px] text-zinc-500">
+          PDF up to 10 MiB · Indexed automatically
+        </p>
+      </div>
+      <div className="mt-4 flex items-center justify-between rounded-xl border border-black/[0.06] bg-white px-4 py-3 text-[13px]">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <FileTextIcon className="h-4 w-4 shrink-0 text-violet-500" />
+          <span className="truncate font-medium text-zinc-800">
+            Attention Is All You Need.pdf
+          </span>
+        </div>
+        <span className="shrink-0 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700">
+          Indexed
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function AskVisual() {
+  return (
+    <div className="rounded-[20px] border border-black/[0.07] bg-[#f3f6fb] p-6 shadow-[0_20px_50px_-24px_rgba(0,0,0,0.12)] sm:p-8">
+      <div className="space-y-3">
+        <div className="flex flex-wrap gap-2">
+          <span className="rounded-full border border-blue-200/70 bg-white px-3 py-1 text-[12px] font-medium text-blue-900">
+            Summarize this paper
+          </span>
+          <span className="rounded-full border border-black/[0.06] bg-white/80 px-3 py-1 text-[12px] text-zinc-600">
+            Explain the methodology
+          </span>
+        </div>
+        <div className="rounded-2xl border border-black/[0.08] bg-white p-4 shadow-[0_12px_30px_-14px_rgba(30,58,138,0.15)]">
+          <p className="text-[14px] text-zinc-800">
+            How does scaled dot-product attention prevent vanishing gradients?
+          </p>
+          <div className="mt-5 flex items-center justify-between">
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-black/[0.08] text-zinc-500">
+              <PlusIcon className="h-4 w-4" />
+            </span>
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-zinc-900 text-white">
+              <SendIcon className="h-3.5 w-3.5" />
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function AnswerVisual() {
+  return (
+    <div className="rounded-[20px] border border-black/[0.07] bg-[#f6f3fb] p-6 shadow-[0_20px_50px_-24px_rgba(0,0,0,0.12)] sm:p-8">
+      <div className="rounded-2xl border border-black/[0.06] bg-white p-5">
+        <div className="flex items-center gap-2 text-[12px] font-semibold text-violet-900">
+          <SparklesIcon className="h-3.5 w-3.5 text-violet-600" />
+          <span>Context-aware response</span>
+        </div>
+        <p className="mt-3 text-[13.5px] leading-relaxed text-zinc-700">
+          For large values of <span className="font-medium text-zinc-900">dk</span>, dot products grow large in magnitude and push softmax into regions with extremely small gradients{" "}
+          <span className="rounded bg-violet-100 px-1.5 py-0.5 text-[11px] font-semibold text-violet-800">
+            [S1]
+          </span>
+          . Scaling by <span className="font-medium text-zinc-900">1/√dk</span> counteracts this effect.
+        </p>
+        <div className="mt-4 rounded-xl border border-black/[0.06] bg-[#faf9f8] px-3.5 py-2.5 text-[12px] text-zinc-600">
+          <span className="font-semibold text-zinc-800">[S1]</span> Attention Is All You Need.pdf · Page 4
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function LandingPage() {
   const { isAuthenticated } = useAuth();
-  const { resolvedTheme, setTheme } = useTheme();
-  const [activeScenarioId, setActiveScenarioId] = useState("methodology");
-  const [activeCitationId, setActiveCitationId] = useState("S1");
-
-  const activeScenario =
-    PREVIEW_SCENARIOS.find((s) => s.id === activeScenarioId) || PREVIEW_SCENARIOS[0];
+  const primaryHref = isAuthenticated ? "/workspace" : "/register";
 
   return (
-    <div className="min-h-dvh flex w-full flex-col bg-[var(--bg-primary)] text-[var(--text-primary)]">
-      {/* Header */}
-      <header className="sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)]/85 backdrop-blur-xl">
-        <div className="flex h-16 w-full items-center justify-between px-4 sm:px-8 lg:px-12">
-          <Link to="/" className="flex items-center gap-2.5 font-semibold">
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-violet-400/30 bg-[var(--accent-soft)] text-[var(--accent)]">
+    <div className="min-h-dvh w-full bg-[#ffffff] text-[#111114] antialiased">
+      {/* 1. Minimal Sticky Navigation */}
+      <header className="sticky top-0 z-40 border-b border-black/[0.06] bg-white/82 backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between px-5 sm:px-8">
+          <Link to="/" className="flex items-center gap-2.5 text-zinc-950">
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-zinc-950 text-white">
               <LogoIcon className="h-4 w-4" />
             </span>
-            <span className="text-base tracking-tight">ResearchAI</span>
+            <span className="text-[16px] font-semibold tracking-tight">
+              Research Pilot
+            </span>
           </Link>
 
-          <nav className="hidden items-center gap-7 text-[15px] text-[var(--text-secondary)] md:flex">
-            <a href="#preview" className="transition-colors hover:text-[var(--text-primary)]">
-              Workspace
-            </a>
-            <a href="#workflow" className="transition-colors hover:text-[var(--text-primary)]">
-              Workflow
-            </a>
-            <a href="#features" className="transition-colors hover:text-[var(--text-primary)]">
+          <nav
+            className="hidden items-center gap-8 text-[14px] font-medium text-zinc-600 md:flex"
+            aria-label="Primary"
+          >
+            <a href="#features" className="transition-colors hover:text-zinc-950">
               Features
+            </a>
+            <a href="#how-it-works" className="transition-colors hover:text-zinc-950">
+              How It Works
+            </a>
+            <a href="#about" className="transition-colors hover:text-zinc-950">
+              About
             </a>
           </nav>
 
-          <div className="flex items-center gap-2.5">
-            <Tooltip
-              label={resolvedTheme === "dark" ? "Light mode" : "Dark mode"}
-              position="bottom"
-            >
-              <button
-                type="button"
-                onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-                aria-label="Toggle color theme"
-                className="rounded-xl p-2 text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
-              >
-                {resolvedTheme === "dark" ? (
-                  <SunIcon className="h-4 w-4" />
-                ) : (
-                  <MoonIcon className="h-4 w-4" />
-                )}
-              </button>
-            </Tooltip>
-
+          <div className="flex items-center gap-3">
             {isAuthenticated ? (
-              <Link to="/workspace">
-                <Button size="sm">
-                  <span>Open Workspace</span>
-                  <ArrowRightIcon className="h-4 w-4" />
-                </Button>
+              <Link
+                to="/workspace"
+                className="inline-flex items-center gap-1.5 rounded-full bg-zinc-950 px-4 py-2 text-[14px] font-medium text-white transition-all hover:bg-zinc-800"
+              >
+                <span>Open Workspace</span>
+                <ArrowRightIcon className="h-3.5 w-3.5" />
               </Link>
             ) : (
               <>
-                <Link to="/login">
-                  <Button variant="ghost" size="sm">
-                    Sign in
-                  </Button>
+                <Link
+                  to="/login"
+                  className="px-3 py-2 text-[14px] font-medium text-zinc-700 transition-colors hover:text-zinc-950"
+                >
+                  Login
                 </Link>
-                <Link to="/register">
-                  <Button size="sm">Get started</Button>
+                <Link
+                  to="/register"
+                  className="rounded-full bg-zinc-950 px-4 py-2 text-[14px] font-medium text-white transition-all hover:bg-zinc-800"
+                >
+                  Get Started
                 </Link>
               </>
             )}
@@ -201,251 +194,301 @@ export default function LandingPage() {
         </div>
       </header>
 
-      <main className="flex-1">
-        {/* Hero */}
-        <section className="relative overflow-hidden px-4 pt-16 pb-16 sm:px-8 sm:pt-24 sm:pb-20">
-          <div className="pointer-events-none absolute inset-0">
-            <div className="bg-ambient-dots absolute top-16 left-1/2 h-[380px] w-[620px] -translate-x-1/2 opacity-55 [mask-image:radial-gradient(ellipse_at_center,black_25%,transparent_72%)]" />
-            <div className="absolute top-28 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-violet-500/15 blur-3xl" />
-          </div>
+      <main>
+        {/* 2. Hero Section — Pastel gradients + Serif headline + Floating product elements */}
+        <section className="rp-pastel-hero relative overflow-hidden pt-16 pb-20 sm:pt-24 sm:pb-28">
+          <div className="relative z-10 mx-auto max-w-[1280px] px-5 sm:px-8">
+            <div className="rp-hero-enter mx-auto max-w-4xl text-center">
+              <h1 className="font-serif-display text-[48px] leading-[1.03] text-[#121216] sm:text-[72px] lg:text-[86px]">
+                Turn documents into understanding.
+              </h1>
 
-          <div className="animate-fade-in-up relative z-10 mx-auto flex max-w-4xl flex-col items-center text-center">
-            <div className="ai-orb animate-orb-float mb-7 h-16 w-16 rounded-full" />
+              <p className="mx-auto mt-6 max-w-xl text-[16px] leading-relaxed text-[#4f4f58] sm:text-[18px]">
+                Upload your PDFs, ask meaningful questions, and discover insights with AI-powered research.
+              </p>
 
-            <h1 className="text-4xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-6xl">
-              Your Research Starts Here.
-            </h1>
-
-            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[var(--text-secondary)]">
-              Explore documents, discover insights, and ask better questions—backed by
-              verifiable page-level citations from your own PDFs.
-            </p>
-
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
-              {isAuthenticated ? (
-                <Link to="/workspace">
-                  <Button size="lg">
-                    <span>Open Research Workspace</span>
-                    <ArrowRightIcon className="h-4 w-4" />
-                  </Button>
+              <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+                <Link
+                  to={primaryHref}
+                  className="inline-flex items-center gap-2 rounded-full bg-zinc-950 px-6 py-3 text-[15px] font-medium text-white shadow-[0_10px_28px_-10px_rgba(0,0,0,0.45)] transition-all hover:-translate-y-0.5 hover:bg-zinc-800"
+                >
+                  <span>Start Researching</span>
+                  <ArrowRightIcon className="h-4 w-4" />
                 </Link>
-              ) : (
-                <>
-                  <Link to="/register">
-                    <Button size="lg">
-                      <span>Get started</span>
-                      <ArrowRightIcon className="h-4 w-4" />
-                    </Button>
-                  </Link>
-                  <Link to="/login">
-                    <Button variant="outline" size="lg">
-                      Sign in
-                    </Button>
-                  </Link>
-                </>
-              )}
-            </div>
-          </div>
-
-          {/* Interactive Preview */}
-          <div id="preview" className="relative z-10 mx-auto mt-16 max-w-6xl scroll-mt-24">
-            <div className="overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-secondary)] shadow-2xl">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] px-5 py-3.5">
-                <div className="flex items-center gap-2">
-                  <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-                  <span className="ml-2 text-sm font-medium text-[var(--text-secondary)]">
-                    Interactive Preview
-                  </span>
-                </div>
-
-                <div className="flex items-center gap-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-1">
-                  {PREVIEW_SCENARIOS.map((scenario) => (
-                    <button
-                      key={scenario.id}
-                      type="button"
-                      onClick={() => {
-                        setActiveScenarioId(scenario.id);
-                        setActiveCitationId("S1");
-                      }}
-                      className={`rounded-lg px-3.5 py-1.5 text-sm font-medium transition-all ${
-                        activeScenarioId === scenario.id
-                          ? "bg-[var(--bg-elevated)] text-[var(--text-primary)] shadow-sm"
-                          : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
-                      }`}
-                    >
-                      {scenario.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div className="grid divide-y divide-[var(--border-subtle)] lg:grid-cols-12 lg:divide-x lg:divide-y-0">
-                <div className="space-y-4 bg-[var(--bg-primary)] p-6 lg:col-span-7">
-                  <div className="flex justify-end">
-                    <div className="max-w-[85%] rounded-2xl rounded-br-sm border border-violet-400/25 bg-[var(--bg-elevated)] px-4 py-3 text-[15px] text-[var(--text-primary)]">
-                      {activeScenario.question}
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3.5">
-                    <div className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-violet-400/25 bg-[var(--accent-soft)] text-[var(--accent)]">
-                      <SparklesIcon className="h-4 w-4" />
-                    </div>
-                    <p className="text-base leading-relaxed text-[var(--text-primary)]">
-                      {activeScenario.answerParts.map((part, idx) =>
-                        typeof part === "string" ? (
-                          <span key={idx}>{part}</span>
-                        ) : (
-                          <button
-                            key={idx}
-                            type="button"
-                            onClick={() => setActiveCitationId(part.citationId)}
-                            className={`mx-0.5 inline-flex items-center rounded-md px-2 py-0.5 text-[13px] font-semibold transition-all ${
-                              activeCitationId === part.citationId
-                                ? "bg-violet-500 text-white"
-                                : "bg-[var(--accent-soft)] text-[var(--accent)] hover:bg-violet-500/25"
-                            }`}
-                          >
-                            [{part.citationId}]
-                          </button>
-                        )
-                      )}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="space-y-3 p-5 lg:col-span-5">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-                    Retrieved Sources
-                  </p>
-                  {activeScenario.sources.map((src) => {
-                    const isSelected = activeCitationId === src.citationId;
-                    return (
-                      <button
-                        key={src.citationId}
-                        type="button"
-                        onClick={() => setActiveCitationId(src.citationId)}
-                        className={`w-full rounded-xl border p-4 text-left transition-all ${
-                          isSelected
-                            ? "border-violet-400 bg-[var(--bg-elevated)] ring-1 ring-violet-400/25"
-                            : "border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)]"
-                        }`}
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="rounded bg-[var(--accent-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--accent)]">
-                            [{src.citationId}]
-                          </span>
-                          <span className="text-xs font-medium text-[var(--success)]">
-                            {Math.round(src.similarityScore * 100)}% match
-                          </span>
-                        </div>
-                        <p className="mt-2 truncate text-sm font-semibold text-[var(--text-primary)]">
-                          {src.fileName} · p.{src.pageNumber}
-                        </p>
-                        <p className="mt-1 text-sm leading-relaxed text-[var(--text-secondary)]">
-                          {src.content}
-                        </p>
-                      </button>
-                    );
-                  })}
-                </div>
+                <a
+                  href="#how-it-works"
+                  className="px-4 py-3 text-[15px] font-medium text-zinc-700 transition-colors hover:text-zinc-950"
+                >
+                  See how it works
+                </a>
               </div>
             </div>
-          </div>
-        </section>
 
-        {/* Workflow */}
-        <section
-          id="workflow"
-          className="scroll-mt-16 border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)]/40 px-4 py-16 sm:px-8"
-        >
-          <div className="mx-auto max-w-6xl">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
-              Workflow
-            </p>
-            <h2 className="mt-2 text-[28px] font-semibold tracking-tight sm:text-[32px]">
-              From PDF to cited insight
-            </h2>
-            <div className="mt-10 grid gap-5 md:grid-cols-3">
-              {WORKFLOW_STEPS.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <div
-                    key={item.step}
-                    className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 transition-all hover:border-[var(--border-strong)]"
-                  >
+            {/* Floating Product Elements (Document cards, Search bar, AI response panel) */}
+            <div className="relative mx-auto mt-14 max-w-5xl sm:mt-16">
+              <div className="grid items-center gap-5 md:grid-cols-12">
+                {/* Floating Document Card */}
+                <div className="rp-float-slow md:col-span-4">
+                  <div className="rounded-2xl border border-blue-200/70 bg-[#eef4fd]/95 p-5 shadow-[0_24px_60px_-20px_rgba(30,58,138,0.18)] backdrop-blur-sm">
                     <div className="flex items-center justify-between">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-violet-400/25 bg-[var(--accent-soft)] text-[var(--accent)]">
-                        <Icon className="h-5 w-5" />
+                      <span className="text-[12px] font-semibold text-blue-900">
+                        Source Document
                       </span>
-                      <span className="text-sm font-semibold text-[var(--text-muted)]">
-                        {item.step}
+                      <span className="rounded-full bg-white px-2 py-0.5 text-[11px] font-medium text-emerald-700">
+                        Ready
                       </span>
                     </div>
-                    <h3 className="mt-5 text-lg font-semibold text-[var(--text-primary)]">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 text-[15px] leading-relaxed text-[var(--text-secondary)]">
-                      {item.description}
+                    <div className="mt-3.5 flex items-center gap-3">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-blue-700 shadow-xs">
+                        <FileTextIcon className="h-5 w-5" />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="truncate text-[13.5px] font-semibold text-zinc-900">
+                          Attention Is All You Need.pdf
+                        </p>
+                        <p className="text-[12px] text-zinc-500">15 pages · Indexed chunks</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Center Floating Search / Question Input */}
+                <div className="md:col-span-4">
+                  <div className="rounded-2xl border border-black/[0.08] bg-white p-4 shadow-[0_28px_70px_-20px_rgba(0,0,0,0.18)]">
+                    <div className="flex items-center gap-2 text-[12px] text-zinc-400">
+                      <SearchIcon className="h-3.5 w-3.5" />
+                      <span>Ask anything across your PDFs...</span>
+                    </div>
+                    <p className="mt-2.5 text-[13.5px] font-medium text-zinc-800">
+                      Explain how multi-head attention works internally.
+                    </p>
+                    <div className="mt-4 flex items-center justify-between">
+                      <span className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-black/[0.08] text-zinc-500">
+                        <PlusIcon className="h-3.5 w-3.5" />
+                      </span>
+                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-zinc-950 text-white">
+                        <SendIcon className="h-3.5 w-3.5" />
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Floating AI Response Panel */}
+                <div className="rp-float-delayed md:col-span-4">
+                  <div className="rounded-2xl border border-orange-200/70 bg-[#faf0ea]/95 p-5 shadow-[0_24px_60px_-20px_rgba(124,45,18,0.16)] backdrop-blur-sm">
+                    <div className="flex items-center justify-between text-[12px] font-semibold text-[#6e3422]">
+                      <span className="inline-flex items-center gap-1.5">
+                        <SparklesIcon className="h-3.5 w-3.5" />
+                        AI Response
+                      </span>
+                      <span className="text-[11px] font-medium text-[#6e3422]/75">
+                        [S1] p.4
+                      </span>
+                    </div>
+                    <p className="mt-3 text-[13px] leading-relaxed text-[#4b291e]">
+                      Queries, keys, and values are projected in parallel subspaces so the model attends to distinct semantic patterns simultaneously.
                     </p>
                   </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 3. Product Showcase — Reference 2 composition */}
+        <section className="rp-pastel-showcase border-t border-black/[0.05] py-20 sm:py-28">
+          <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
+            <RevealOnScroll>
+              <LightWorkspaceShowcase />
+            </RevealOnScroll>
+          </div>
+        </section>
+
+        {/* 4. Feature Section — Reference 3 pastel cards & SVG line illustrations */}
+        <section id="features" className="scroll-mt-20 bg-white py-24 sm:py-32">
+          <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
+            <RevealOnScroll className="mx-auto max-w-2xl text-center">
+              <h2 className="font-serif-display text-[44px] leading-[1.06] text-[#121216] sm:text-[62px]">
+                A smarter way to research.
+              </h2>
+            </RevealOnScroll>
+
+            <div className="mt-14 grid items-end gap-6 lg:grid-cols-3">
+              {FEATURES.map((feature, index) => {
+                const { Illustration } = feature;
+                return (
+                  <RevealOnScroll key={feature.title} delay={index * 90}>
+                    <article
+                      className={`group flex flex-col justify-between rounded-[20px] border p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_-24px_rgba(0,0,0,0.14)] sm:p-8 ${
+                        feature.surfaceClass
+                      } ${feature.featured ? "lg:min-h-[430px]" : "lg:min-h-[370px]"}`}
+                    >
+                      <h3 className="text-[22px] font-medium leading-snug tracking-tight">
+                        {feature.title}
+                      </h3>
+
+                      <div className="my-6 transition-transform duration-300 group-hover:scale-[1.03]">
+                        <Illustration className="mx-auto h-40 w-full max-w-[260px]" />
+                      </div>
+
+                      <p className="text-[14.5px] leading-relaxed opacity-85">
+                        {feature.description}
+                      </p>
+                    </article>
+                  </RevealOnScroll>
                 );
               })}
             </div>
           </div>
         </section>
 
-        {/* Features */}
+        {/* 5. How It Works — Editorial alternating layout (Reference 4 rhythm) */}
         <section
-          id="features"
-          className="scroll-mt-16 border-t border-[var(--border-subtle)] px-4 py-16 sm:px-8"
+          id="how-it-works"
+          className="scroll-mt-20 border-t border-black/[0.06] bg-[#fafaf9] py-24 sm:py-32"
         >
-          <div className="mx-auto max-w-6xl">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
-              Capabilities
-            </p>
-            <h2 className="mt-2 text-[28px] font-semibold tracking-tight sm:text-[32px]">
-              Built for focused research
-            </h2>
-            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {FEATURES.map((feature) => {
-                const Icon = feature.icon;
-                return (
-                  <div
-                    key={feature.title}
-                    className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6"
-                  >
-                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]">
-                      <Icon className="h-4 w-4" />
-                    </span>
-                    <h3 className="mt-4 text-base font-semibold text-[var(--text-primary)]">
-                      {feature.title}
-                    </h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
-                      {feature.description}
-                    </p>
-                  </div>
-                );
-              })}
+          <div className="mx-auto max-w-[1160px] space-y-24 px-5 sm:px-8 sm:space-y-28">
+            <RevealOnScroll className="max-w-xl">
+              <p className="text-[13px] font-medium uppercase tracking-widest text-zinc-500">
+                How it works
+              </p>
+              <h2 className="font-serif-display mt-3 text-[42px] leading-[1.08] text-[#121216] sm:text-[56px]">
+                Three steps from PDF to insight.
+              </h2>
+            </RevealOnScroll>
+
+            {/* Step 1 */}
+            <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
+              <RevealOnScroll className="lg:col-span-5">
+                <span className="text-[13px] font-semibold tracking-wider text-zinc-400">
+                  01
+                </span>
+                <h3 className="font-serif-display mt-2 text-[34px] leading-tight text-zinc-950 sm:text-[42px]">
+                  Upload your PDF.
+                </h3>
+                <p className="mt-4 text-[16px] leading-relaxed text-zinc-600">
+                  Add research papers up to 10 MiB from your library or directly inside the chat composer. Research Pilot parses pages and prepares them for semantic search.
+                </p>
+              </RevealOnScroll>
+              <RevealOnScroll delay={100} className="lg:col-span-7">
+                <UploadVisual />
+              </RevealOnScroll>
             </div>
+
+            {/* Step 2 (Reversed) */}
+            <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
+              <RevealOnScroll delay={100} className="order-2 lg:order-1 lg:col-span-7">
+                <AskVisual />
+              </RevealOnScroll>
+              <RevealOnScroll className="order-1 lg:order-2 lg:col-span-5">
+                <span className="text-[13px] font-semibold tracking-wider text-zinc-400">
+                  02
+                </span>
+                <h3 className="font-serif-display mt-2 text-[34px] leading-tight text-zinc-950 sm:text-[42px]">
+                  Ask a question.
+                </h3>
+                <p className="mt-4 text-[16px] leading-relaxed text-zinc-600">
+                  Scope your conversation to a single paper or several documents together, then ask detailed questions in plain language.
+                </p>
+              </RevealOnScroll>
+            </div>
+
+            {/* Step 3 */}
+            <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
+              <RevealOnScroll className="lg:col-span-5">
+                <span className="text-[13px] font-semibold tracking-wider text-zinc-400">
+                  03
+                </span>
+                <h3 className="font-serif-display mt-2 text-[34px] leading-tight text-zinc-950 sm:text-[42px]">
+                  Get context-aware answers.
+                </h3>
+                <p className="mt-4 text-[16px] leading-relaxed text-zinc-600">
+                  Receive structured explanations anchored to retrieved passages—complete with inline [S1] citations so you can verify every claim against the source page.
+                </p>
+              </RevealOnScroll>
+              <RevealOnScroll delay={100} className="lg:col-span-7">
+                <AnswerVisual />
+              </RevealOnScroll>
+            </div>
+          </div>
+        </section>
+
+        {/* 6. Premium Dark Section — Reference 5 */}
+        <section
+          id="about"
+          className="rp-dark-ambient scroll-mt-16 overflow-hidden py-24 text-white sm:py-32"
+        >
+          <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
+            <RevealOnScroll className="mx-auto max-w-3xl text-center">
+              <h2 className="font-serif-display text-[44px] leading-[1.05] text-white sm:text-[66px] lg:text-[74px]">
+                Go beyond reading. Start understanding.
+              </h2>
+              <p className="mx-auto mt-5 max-w-xl text-[16px] leading-relaxed text-zinc-400 sm:text-[17px]">
+                A focused dark workspace built for deep reading—combining your document library, AI conversations, and source excerpts in one place.
+              </p>
+            </RevealOnScroll>
+
+            <RevealOnScroll delay={120} className="mt-14 sm:mt-16">
+              <DarkWorkspaceShowcase />
+            </RevealOnScroll>
+          </div>
+        </section>
+
+        {/* 7. Final CTA */}
+        <section className="rp-pastel-showcase border-t border-black/[0.06] py-24 sm:py-32">
+          <div className="mx-auto max-w-3xl px-5 text-center sm:px-8">
+            <RevealOnScroll>
+              <h2 className="font-serif-display text-[44px] leading-[1.06] text-[#121216] sm:text-[64px]">
+                Your next discovery starts here.
+              </h2>
+              <p className="mx-auto mt-4 max-w-lg text-[16px] text-zinc-600">
+                Upload your first PDF and explore your research with clarity.
+              </p>
+              <div className="mt-8">
+                <Link
+                  to={primaryHref}
+                  className="inline-flex items-center gap-2 rounded-full bg-zinc-950 px-7 py-3.5 text-[15px] font-medium text-white shadow-[0_12px_30px_-10px_rgba(0,0,0,0.4)] transition-all hover:-translate-y-0.5 hover:bg-zinc-800"
+                >
+                  <span>Start Researching</span>
+                  <ArrowRightIcon className="h-4 w-4" />
+                </Link>
+              </div>
+            </RevealOnScroll>
           </div>
         </section>
       </main>
 
-      <footer className="border-t border-[var(--border-subtle)] px-4 py-8 sm:px-8">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 text-sm text-[var(--text-muted)] sm:flex-row">
-          <div className="flex items-center gap-2">
-            <LogoIcon className="h-4 w-4 text-[var(--accent)]" />
-            <span className="font-medium text-[var(--text-secondary)]">ResearchAI</span>
+      {/* Minimal Footer */}
+      <footer className="border-t border-black/[0.06] bg-white py-10">
+        <div className="mx-auto flex max-w-[1280px] flex-col items-center justify-between gap-5 px-5 text-[14px] text-zinc-500 sm:flex-row sm:px-8">
+          <div className="flex items-center gap-2.5 text-zinc-900">
+            <span className="flex h-6 w-6 items-center justify-center rounded-md bg-zinc-950 text-white">
+              <LogoIcon className="h-3.5 w-3.5" />
+            </span>
+            <span className="font-semibold">Research Pilot</span>
           </div>
-          <div className="flex items-center gap-5">
-            <Link to="/login" className="hover:text-[var(--text-primary)]">
-              Sign in
+
+          <div className="flex flex-wrap items-center justify-center gap-6">
+            <a href="#features" className="transition-colors hover:text-zinc-950">
+              Features
+            </a>
+            <a href="#how-it-works" className="transition-colors hover:text-zinc-950">
+              How It Works
+            </a>
+            <Link to="/login" className="transition-colors hover:text-zinc-950">
+              Login
             </Link>
-            <Link to="/register" className="hover:text-[var(--text-primary)]">
-              Create account
+            <Link to="/register" className="transition-colors hover:text-zinc-950">
+              Get Started
             </Link>
+            <a
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="transition-colors hover:text-zinc-950"
+            >
+              GitHub
+            </a>
           </div>
         </div>
       </footer>

@@ -45,11 +45,23 @@ def chat(
     llm_ms = 0.0
 
     try:
-        # Hold rag_lock only during local embedding/ChromaDB access
+        history_dicts = [
+            {"role": msg.role, "content": msg.content}
+            for msg in payload.conversation_history
+        ]
+
+        # Resolve follow-ups into a standalone query before locking for retrieval
+        resolved_query, was_rewritten = pipeline.resolve_retrieval_query(
+            query=payload.question,
+            conversation_history=history_dicts,
+            request_id=request_id
+        )
+
+        # Hold rag_lock only during local embedding/BM25/ChromaDB/rerank access
         ret_start = time.perf_counter()
         with request.app.state.rag_lock:
             retrieved_docs = pipeline.retrieve_context(
-                query=payload.question,
+                query=resolved_query,
                 user_id=payload.user_id,
                 document_ids=payload.document_ids,
                 top_k=payload.top_k
@@ -59,7 +71,9 @@ def chat(
         result, llm_meta = pipeline.generate_from_context(
             query=payload.question,
             retrieved_docs=retrieved_docs,
-            request_id=request_id
+            request_id=request_id,
+            conversation_history=history_dicts,
+            resolved_query=resolved_query if was_rewritten else None
         )
         llm_ms = llm_meta.get("llm_ms", 0.0)
         total_ms = (time.perf_counter() - total_start) * 1000

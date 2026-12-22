@@ -13,12 +13,12 @@ logger = logging.getLogger(__name__)
 
 # Free reasoning models routed by openrouter/free commonly spend 500-1500+
 # tokens on internal reasoning_content before writing assistant content.
-DEFAULT_MAX_TOKENS = 3072
+DEFAULT_MAX_TOKENS = config.LLM_MAX_TOKENS
 # NOTE: langchain-openrouter 0.3.0 forwards `timeout` directly as OpenRouter SDK
 # `timeout_ms` (MILLISECONDS, NOT seconds!). Always pass milliseconds here.
-REQUEST_TIMEOUT_SECONDS = 45
+REQUEST_TIMEOUT_SECONDS = config.LLM_TIMEOUT_SECONDS
 REQUEST_TIMEOUT_MS = REQUEST_TIMEOUT_SECONDS * 1000
-OVERALL_DEADLINE_SECONDS = 75
+OVERALL_DEADLINE_SECONDS = config.LLM_OVERALL_DEADLINE_SECONDS
 MAX_RETRIES = 1
 RETRY_DELAY_SECONDS = 1.0
 
@@ -70,6 +70,9 @@ class LLMManager:
             timeout=REQUEST_TIMEOUT_MS
         )
 
+        # Separate lightweight client cache keyed by max_tokens (e.g. query rewriting)
+        self._budget_clients = {DEFAULT_MAX_TOKENS: self.llm}
+
         logger.info(
             "LLM initialized: model=%s max_tokens=%d timeout_ms=%d deadline_s=%d max_retries=0",
             config.LLM_MODEL,
@@ -78,11 +81,25 @@ class LLMManager:
             OVERALL_DEADLINE_SECONDS
         )
 
+    def _get_client(self, max_tokens: int | None):
+        target_tokens = max_tokens if max_tokens and max_tokens > 0 else DEFAULT_MAX_TOKENS
+        if target_tokens not in self._budget_clients:
+            self._budget_clients[target_tokens] = ChatOpenRouter(
+                openrouter_api_key=config.OPENROUTER_API_KEY,
+                model=config.LLM_MODEL,
+                temperature=0.0,
+                max_tokens=target_tokens,
+                max_retries=0,
+                timeout=REQUEST_TIMEOUT_MS
+            )
+        return self._budget_clients[target_tokens]
+
     def generate(
         self,
         system_prompt: str,
         user_prompt: str,
-        request_id: str = "unknown"
+        request_id: str = "unknown",
+        max_tokens: int | None = None
     ) -> dict:
 
         messages = [
@@ -90,6 +107,7 @@ class LLMManager:
             HumanMessage(content=user_prompt)
         ]
 
+        client = self._get_client(max_tokens)
         deadline = time.perf_counter() + OVERALL_DEADLINE_SECONDS
         last_error = None
         prompt_chars = len(system_prompt) + len(user_prompt)
@@ -113,7 +131,7 @@ class LLMManager:
                     remaining_s
                 )
 
-                response = self.llm.invoke(messages)
+                response = client.invoke(messages)
                 elapsed_ms = (time.perf_counter() - start_time) * 1000
 
                 meta = getattr(response, "response_metadata", None) or {}

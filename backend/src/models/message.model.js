@@ -90,6 +90,16 @@ const messageSchema = new mongoose.Schema({
         type: Number,
         default: null,
         min: 0
+    },
+
+    finishReason: {
+        type: String,
+        default: null
+    },
+
+    isTruncated: {
+        type: Boolean,
+        default: false
     }
 
 }, {

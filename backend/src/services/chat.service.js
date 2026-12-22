@@ -11,7 +11,8 @@ export const askResearchQuestion = async (
     userId,
     documentIds,
     topK = 8,
-    requestId = "unknown"
+    requestId = "unknown",
+    conversationHistory = []
 ) => {
     const startTime = Date.now();
     const timeoutMs = env.AI_SERVICE_TIMEOUT;
@@ -24,7 +25,8 @@ export const askResearchQuestion = async (
                 question: question,
                 user_id: userId,
                 document_ids: documentIds,
-                top_k: topK
+                top_k: topK,
+                conversation_history: conversationHistory
             },
             {
                 headers: {

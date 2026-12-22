@@ -8,7 +8,7 @@ export default function ProtectedRoute({ children }) {
 
   if (isLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-white dark:bg-slate-950">
+      <div className="flex min-h-dvh items-center justify-center bg-[var(--bg-primary)]">
         <Loader size="lg" label="Restoring your research session..." />
       </div>
     );

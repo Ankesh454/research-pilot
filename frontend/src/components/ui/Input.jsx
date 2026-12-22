@@ -17,7 +17,7 @@ const Input = forwardRef(function Input(
       {label && (
         <label
           htmlFor={id}
-          className="mb-2 block text-sm font-medium text-[var(--text-secondary)]"
+          className="mb-1.5 block text-[13.5px] font-medium text-[var(--text-primary)]"
         >
           {label}
         </label>
@@ -26,15 +26,15 @@ const Input = forwardRef(function Input(
         <input
           ref={ref}
           id={id}
-          className={`w-full rounded-xl border bg-[var(--bg-secondary)] px-4 py-3 text-base text-[var(--text-primary)] placeholder-[var(--text-muted)] transition-all duration-150 focus:outline-none focus:ring-2 ${
+          className={`w-full rounded-xl border bg-[var(--bg-surface)] px-3.5 py-2.5 text-[15px] text-[var(--text-primary)] placeholder-[var(--text-muted)] transition-all duration-150 focus:outline-none focus:ring-2 ${
             error
-              ? "border-red-400/80 focus:border-red-400 focus:ring-red-400/20"
-              : "border-[var(--border-subtle)] hover:border-[var(--border-strong)] focus:border-violet-400 focus:ring-violet-400/20"
+              ? "border-red-500/80 focus:border-red-500 focus:ring-red-500/15"
+              : "border-[var(--border-strong)] hover:border-[var(--text-muted)] focus:border-[var(--text-primary)] focus:ring-black/5 dark:focus:ring-white/10"
           } ${rightElement ? "pr-11" : ""} ${className}`}
           {...props}
         />
         {rightElement && (
-          <div className="absolute inset-y-0 right-0 flex items-center pr-3">
+          <div className="absolute inset-y-0 right-0 flex items-center pr-2.5">
             {rightElement}
           </div>
         )}

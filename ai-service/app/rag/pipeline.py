@@ -7,6 +7,7 @@ from app.rag.embedding_manager import EmbeddingManager
 from app.rag.vector_store import VectorStoreManager
 from app.rag.retriever import RAGRetriever
 from app.rag.llm import LLMManager
+from app.rag.query_rewriter import QueryRewriter
 
 from app.rag.bm25_retriever import BM25Retriever
 from app.rag.hybrid_retriever import HybridRetriever
@@ -79,6 +80,28 @@ class RAGPipeline:
         self.reranker = None
 
         self.llm_manager = None
+        self.query_rewriter = None
+
+    def get_llm_manager(self):
+        if self.llm_manager is None:
+            self.llm_manager = LLMManager()
+        return self.llm_manager
+
+    def resolve_retrieval_query(
+        self,
+        query: str,
+        conversation_history: list[dict] | None = None,
+        request_id: str = "unknown"
+    ) -> tuple[str, bool]:
+        if not conversation_history:
+            return query, False
+        if self.query_rewriter is None:
+            self.query_rewriter = QueryRewriter(self.get_llm_manager())
+        return self.query_rewriter.rewrite(
+            query=query,
+            history=conversation_history,
+            request_id=request_id
+        )
 
 
     def index_documents(self, file_path=None, original_filename=None, document_id=None, user_id=None):
@@ -332,32 +355,46 @@ class RAGPipeline:
         self,
         query: str,
         retrieved_docs: list[dict],
-        request_id: str = "unknown"
+        request_id: str = "unknown",
+        conversation_history: list[dict] | None = None,
+        resolved_query: str | None = None
     ):
         if not retrieved_docs:
             return {
                 "question": query,
                 "answer": _insufficient_context_message(query),
                 "sources": [],
-                "retrieved_chunks": 0
+                "retrieved_chunks": 0,
+                "rewritten_query": resolved_query if resolved_query and resolved_query != query else None,
+                "model": None,
+                "finish_reason": None,
+                "is_truncated": False
             }, {"llm_ms": 0.0, "model": None, "finish_reason": None, "input_tokens": 0, "output_tokens": 0, "reasoning_tokens": 0, "retries": 0}
 
-        user_prompt = build_prompt(query, retrieved_docs)
+        user_prompt = build_prompt(
+            query,
+            retrieved_docs,
+            conversation_history=conversation_history,
+            resolved_query=resolved_query
+        )
         logger.info(
-            "Prompt built (req=%s, chunks=%d, prompt_chars=%d)",
+            "Prompt built (req=%s, chunks=%d, history=%d, prompt_chars=%d)",
             request_id,
             len(retrieved_docs),
+            len(conversation_history or []),
             len(SYSTEM_PROMPT) + len(user_prompt)
         )
 
-        if self.llm_manager is None:
-            self.llm_manager = LLMManager()
+        llm_manager = self.get_llm_manager()
 
-        llm_result = self.llm_manager.generate(
+        llm_result = llm_manager.generate(
             system_prompt=SYSTEM_PROMPT,
             user_prompt=user_prompt,
             request_id=request_id
         )
+
+        finish_reason = llm_result.get("finish_reason")
+        is_truncated = finish_reason == "length"
 
         sources = []
         for index, doc in enumerate(retrieved_docs, start=1):
@@ -376,12 +413,17 @@ class RAGPipeline:
                 "question": query,
                 "answer": llm_result["text"],
                 "sources": sources,
-                "retrieved_chunks": len(retrieved_docs)
+                "retrieved_chunks": len(retrieved_docs),
+                "rewritten_query": resolved_query if resolved_query and resolved_query != query else None,
+                "model": llm_result["model"],
+                "finish_reason": finish_reason,
+                "is_truncated": is_truncated
             },
             {
                 "llm_ms": llm_result["llm_ms"],
                 "model": llm_result["model"],
-                "finish_reason": llm_result["finish_reason"],
+                "finish_reason": finish_reason,
+                "is_truncated": is_truncated,
                 "input_tokens": llm_result.get("input_tokens"),
                 "output_tokens": llm_result.get("output_tokens"),
                 "reasoning_tokens": llm_result.get("reasoning_tokens"),
@@ -395,10 +437,16 @@ class RAGPipeline:
         user_id: str,
         document_ids: list[str],
         top_k=config.TOP_K,
-        request_id: str = "unknown"
+        request_id: str = "unknown",
+        conversation_history: list[dict] | None = None
     ):
-        retrieved_docs = self.retrieve_context(
+        resolved_query, _ = self.resolve_retrieval_query(
             query=query,
+            conversation_history=conversation_history,
+            request_id=request_id
+        )
+        retrieved_docs = self.retrieve_context(
+            query=resolved_query,
             user_id=user_id,
             document_ids=document_ids,
             top_k=top_k
@@ -406,6 +454,8 @@ class RAGPipeline:
         result, _ = self.generate_from_context(
             query=query,
             retrieved_docs=retrieved_docs,
-            request_id=request_id
+            request_id=request_id,
+            conversation_history=conversation_history,
+            resolved_query=resolved_query
         )
         return result

@@ -13,8 +13,8 @@ import {
 } from "../components/ui/Icons";
 
 const THEME_OPTIONS = [
-  { id: "dark", label: "Dark", description: "Deep midnight workspace", icon: MoonIcon },
-  { id: "light", label: "Light", description: "Bright clean surfaces", icon: SunIcon },
+  { id: "light", label: "Light", description: "Warm editorial daylight", icon: SunIcon },
+  { id: "dark", label: "Dark", description: "Low-glare charcoal theme", icon: MoonIcon },
   { id: "system", label: "System", description: "Match your OS setting", icon: MonitorIcon },
 ];
 
@@ -42,16 +42,16 @@ export default function SettingsPage() {
 
   return (
     <div className="min-h-dvh w-full bg-[var(--bg-primary)] text-[var(--text-primary)]">
-      <header className="sticky top-0 z-20 border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)]/90 backdrop-blur-xl">
-        <div className="flex h-16 w-full items-center justify-between px-4 sm:px-8">
-          <Link to="/workspace" className="flex items-center gap-2.5 font-semibold">
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-violet-400/30 bg-[var(--accent-soft)] text-[var(--accent)]">
+      <header className="sticky top-0 z-20 border-b border-[var(--border-subtle)] bg-[var(--bg-primary)]/90 backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-[1040px] items-center justify-between px-5 sm:px-8">
+          <Link to="/workspace" className="flex items-center gap-2.5 text-[var(--text-primary)]">
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)]">
               <LogoIcon className="h-4 w-4" />
             </span>
-            <span className="text-base tracking-tight">ResearchAI</span>
+            <span className="text-[15.5px] font-semibold tracking-tight">Research Pilot</span>
           </Link>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
             <Link to="/documents">
               <Button variant="ghost" size="sm">
                 My Documents
@@ -66,43 +66,43 @@ export default function SettingsPage() {
         </div>
       </header>
 
-      <main className="animate-fade-in-up mx-auto w-full max-w-4xl space-y-6 px-4 py-10 sm:px-8">
+      <main className="animate-fade-in-up mx-auto max-w-[1040px] space-y-6 px-5 py-10 sm:px-8">
         <div>
-          <h1 className="text-[28px] font-semibold tracking-tight text-[var(--text-primary)] sm:text-[32px]">
+          <h1 className="font-serif-display text-[42px] leading-[1.08] text-[var(--text-primary)] sm:text-[50px]">
             Settings
           </h1>
-          <p className="mt-1 text-[15px] text-[var(--text-secondary)]">
-            View your account information, choose your appearance, and manage your session.
+          <p className="mt-1.5 text-[15px] text-[var(--text-secondary)]">
+            Manage your account information, theme preference, and active session.
           </p>
         </div>
 
         {/* Account Profile */}
         <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-7">
-          <h2 className="text-lg font-semibold text-[var(--text-primary)]">
+          <h2 className="text-[16px] font-semibold text-[var(--text-primary)]">
             Account Information
           </h2>
           <dl className="mt-5 grid gap-5 sm:grid-cols-3">
             <div>
-              <dt className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+              <dt className="text-[11.5px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                 Name
               </dt>
-              <dd className="mt-1.5 text-base font-medium text-[var(--text-primary)]">
+              <dd className="mt-1.5 text-[15px] font-medium text-[var(--text-primary)]">
                 {user?.name || "—"}
               </dd>
             </div>
             <div>
-              <dt className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+              <dt className="text-[11.5px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                 Email
               </dt>
-              <dd className="mt-1.5 text-base font-medium text-[var(--text-primary)] break-all">
+              <dd className="mt-1.5 text-[15px] font-medium text-[var(--text-primary)] break-all">
                 {user?.email || "—"}
               </dd>
             </div>
             <div>
-              <dt className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+              <dt className="text-[11.5px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                 Role
               </dt>
-              <dd className="mt-1.5 inline-flex rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1 text-sm font-medium capitalize text-[var(--text-secondary)]">
+              <dd className="mt-1.5 inline-flex rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-0.5 text-[12.5px] font-medium capitalize text-[var(--text-secondary)]">
                 {user?.role || "user"}
               </dd>
             </div>
@@ -111,14 +111,14 @@ export default function SettingsPage() {
 
         {/* Appearance */}
         <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-7">
-          <h2 className="text-lg font-semibold text-[var(--text-primary)]">
+          <h2 className="text-[16px] font-semibold text-[var(--text-primary)]">
             Appearance
           </h2>
-          <p className="mt-1 text-sm text-[var(--text-secondary)]">
+          <p className="mt-1 text-[13.5px] text-[var(--text-secondary)]">
             Your theme preference is saved locally on this browser.
           </p>
 
-          <div className="mt-5 grid gap-3.5 sm:grid-cols-3">
+          <div className="mt-5 grid gap-3 sm:grid-cols-3">
             {THEME_OPTIONS.map((option) => {
               const Icon = option.icon;
               const isSelected = theme === option.id;
@@ -129,18 +129,14 @@ export default function SettingsPage() {
                   onClick={() => setTheme(option.id)}
                   className={`flex items-start gap-3 rounded-xl border p-4 text-left transition-all ${
                     isSelected
-                      ? "border-violet-400 bg-[var(--accent-soft)] text-[var(--text-primary)] ring-1 ring-violet-400/30"
-                      : "border-[var(--border-subtle)] bg-[var(--bg-secondary)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                      ? "border-[var(--text-primary)] bg-[var(--accent-blue)] text-[var(--text-primary)]"
+                      : "border-[var(--border-subtle)] bg-[var(--bg-elevated)]/60 text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
                   }`}
                 >
-                  <Icon
-                    className={`mt-0.5 h-5 w-5 shrink-0 ${
-                      isSelected ? "text-[var(--accent)]" : ""
-                    }`}
-                  />
+                  <Icon className="mt-0.5 h-4 w-4 shrink-0" />
                   <div>
-                    <p className="text-[15px] font-semibold">{option.label}</p>
-                    <p className="mt-0.5 text-[13px] text-[var(--text-muted)]">
+                    <p className="text-[14.5px] font-semibold">{option.label}</p>
+                    <p className="mt-0.5 text-[12.5px] text-[var(--text-muted)]">
                       {option.description}
                     </p>
                   </div>
@@ -150,17 +146,17 @@ export default function SettingsPage() {
           </div>
         </section>
 
-        {/* Session / Logout */}
+        {/* Session */}
         <section className="flex flex-col gap-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7">
           <div>
-            <h2 className="text-lg font-semibold text-[var(--text-primary)]">
+            <h2 className="text-[16px] font-semibold text-[var(--text-primary)]">
               Session
             </h2>
-            <p className="mt-1 text-sm text-[var(--text-secondary)]">
-              Sign out of ResearchAI and clear your authentication cookie.
+            <p className="mt-1 text-[13.5px] text-[var(--text-secondary)]">
+              Sign out of Research Pilot and clear your authentication cookie.
             </p>
           </div>
-          <Button variant="danger" onClick={handleLogout} isLoading={isLoggingOut}>
+          <Button variant="danger" size="sm" onClick={handleLogout} isLoading={isLoggingOut}>
             <LogoutIcon className="h-4 w-4" />
             <span>Sign out</span>
           </Button>
