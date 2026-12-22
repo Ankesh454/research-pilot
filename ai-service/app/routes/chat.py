@@ -57,7 +57,7 @@ def chat(
             request_id=request_id
         )
 
-        # Hold rag_lock only during local embedding/BM25/ChromaDB/rerank access
+        # Hold rag_lock only during embedding/BM25/Qdrant/rerank access
         ret_start = time.perf_counter()
         with request.app.state.rag_lock:
             retrieved_docs = pipeline.retrieve_context(

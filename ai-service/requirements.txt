@@ -10,6 +10,6 @@ langchain-text-splitters
 langchain-openrouter
 pypdf
 sentence-transformers
-chromadb
+qdrant-client
 torch
 rank-bm25

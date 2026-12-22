@@ -650,7 +650,7 @@ export default function DocumentsPage() {
         onClose={() => setDocToDelete(null)}
         onConfirm={handleConfirmDelete}
         title="Delete document?"
-        message={`Are you sure you want to delete "${docToDelete?.fileName}"? This removes the PDF from storage and its vector embeddings from ChromaDB.`}
+        message={`Are you sure you want to delete "${docToDelete?.fileName}"? This removes the PDF from storage and its vector embeddings from the vector database.`}
         confirmLabel="Delete"
         isLoading={isDeleting}
       />

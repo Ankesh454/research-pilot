@@ -22,7 +22,7 @@ The application combines semantic search, vector embeddings, large language mode
 - Automatic document chunking and embedding generation.
 - Cloudinary integration for PDF storage.
 - MongoDB Atlas for document metadata.
-- Persistent vector storage using ChromaDB.
+- Persistent cloud vector storage using Qdrant Cloud.
 - Document selection and deletion.
 
 ### Authentication and Security
@@ -54,7 +54,7 @@ The application combines semantic search, vector embeddings, large language mode
 | Backend | Node.js, Express.js |
 | AI Service | Python, FastAPI |
 | Database | MongoDB Atlas |
-| Vector Database | ChromaDB |
+| Vector Database | Qdrant Cloud |
 | Embedding Model | all-MiniLM-L6-v2 |
 | Embedding Framework | Sentence Transformers |
 | Deep Learning | PyTorch |
@@ -81,7 +81,7 @@ flowchart TD
     P --> D[PDF Processing]
     D --> T[Text Chunking]
     T --> E[Embedding Model]
-    E --> V[(ChromaDB)]
+    E --> V[(Qdrant Cloud)]
 
     P --> R[Semantic Retriever]
     R --> V
@@ -119,7 +119,7 @@ When a user uploads a PDF:
 5. Text is extracted from the PDF.
 6. Extracted text is divided into smaller chunks.
 7. Each chunk is converted into a vector embedding.
-8. Embeddings and associated metadata are stored in ChromaDB.
+8. Embeddings and associated metadata are stored in Qdrant Cloud.
 
 ```mermaid
 flowchart TD
@@ -127,7 +127,7 @@ flowchart TD
     B --> C[Text Chunking]
     C --> D[Embedding Generation]
     D --> E[384-Dimensional Vectors]
-    E --> F[(ChromaDB)]
+    E --> F[(Qdrant Cloud)]
 ```
 
 ### 2. Query Processing
@@ -138,7 +138,7 @@ When a user submits a question:
 2. The backend authenticates the request.
 3. The question is forwarded to the FastAPI service.
 4. The embedding model converts the question into a vector.
-5. ChromaDB retrieves semantically relevant document chunks.
+5. Qdrant Cloud retrieves semantically relevant document chunks.
 6. Retrieved chunks are combined into context.
 7. The context, system prompt, and user question are sent to the LLM.
 8. The generated answer is returned to the research workspace.
@@ -147,7 +147,7 @@ When a user submits a question:
 flowchart TD
     A[User Question] --> B[Query Embedding]
     B --> C[Semantic Similarity Search]
-    D[(ChromaDB)] --> C
+    D[(Qdrant Cloud)] --> C
     C --> E[Relevant Document Chunks]
     E --> F[Context Preparation]
     G[System Prompt] --> H[LLM Generation]
@@ -168,7 +168,7 @@ ResearchPILOT uses the `all-MiniLM-L6-v2` sentence transformer model to convert 
 | Chunk Overlap | 50 |
 | Default Top-K | 8 |
 | Default Score Threshold | 0.25 |
-| Vector Store | ChromaDB |
+| Vector Store | Qdrant Cloud |
 | Collection | research_documents |
 
 Retrieval parameters are configurable through environment variables. Runtime settings may override the defaults.

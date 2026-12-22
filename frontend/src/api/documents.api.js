@@ -35,7 +35,7 @@ export const getDocuments = async () => {
 };
 
 /**
- * Delete a document from MongoDB, Cloudinary, and ChromaDB.
+ * Delete a document from MongoDB, Cloudinary, and Qdrant Cloud.
  * Backend: DELETE /api/documents/:id
  */
 export const deleteDocument = async (documentId) => {

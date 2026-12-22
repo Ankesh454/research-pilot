@@ -173,7 +173,7 @@ export const deleteDocument = asyncHandler(
 
         await document.save();
 
-        // Delete vectors from ChromaDB
+        // Delete vectors from Qdrant Cloud
         await deleteDocumentVectors(
             req.user.id,
             document._id

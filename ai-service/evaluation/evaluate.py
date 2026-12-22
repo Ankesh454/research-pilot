@@ -132,7 +132,7 @@ def main():
 
     document_id = input("Enter document ID: ").strip()
 
-    # Validate ground truth against actual ChromaDB
+    # Validate ground truth against actual Qdrant Cloud collection
     available_chunks = (
         pipeline.vector_store.get_document_chunks(
             user_id=user_id,

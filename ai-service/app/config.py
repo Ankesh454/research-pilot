@@ -48,12 +48,21 @@ class Config:
 
     PDF_DIR = DATA_DIR / "pdfs"
 
-    VECTOR_STORE_DIR = DATA_DIR / "vector_store"
+    # Qdrant Cloud configuration
+    QDRANT_URL = os.getenv("QDRANT_URL", "").strip()
 
-    COLLECTION_NAME = os.getenv(
-        "COLLECTION_NAME",
-        "research_documents"
-    )
+    QDRANT_API_KEY = os.getenv("QDRANT_API_KEY", "").strip()
+
+    QDRANT_COLLECTION = (
+        os.getenv("QDRANT_COLLECTION")
+        or os.getenv("COLLECTION_NAME")
+        or "research_documents"
+    ).strip()
+
+    QDRANT_TIMEOUT_SECONDS = int(os.getenv("QDRANT_TIMEOUT_SECONDS", "30"))
+
+    # Backward-compatible alias used in logs/stats responses
+    COLLECTION_NAME = QDRANT_COLLECTION
 
     SCORE_THRESHOLD = float(
         os.getenv("SCORE_THRESHOLD", "0.25")

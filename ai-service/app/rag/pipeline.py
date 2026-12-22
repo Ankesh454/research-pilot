@@ -57,7 +57,10 @@ class RAGPipeline:
 
         self.embedding_manager = EmbeddingManager()
 
-        self.vector_store = VectorStoreManager()
+        self.vector_store = VectorStoreManager(
+            collection_name=config.QDRANT_COLLECTION,
+            vector_size=self.embedding_manager.dimension
+        )
 
         self.retriever = RAGRetriever(
             self.embedding_manager,
