@@ -44,7 +44,7 @@ export default function WorkspacePage() {
   const lastFailedFileRef = useRef(null);
 
   const [messages, setMessages] = useState([]);
-  const [isLoadingMessages, setIsLoadingMessages] = useState(false);
+  const [isLoadingMessages, setIsLoadingMessages] = useState(() => Boolean(conversationId));
   const [isSending, setIsSending] = useState(false);
 
   const [activeCitations, setActiveCitations] = useState([]);
@@ -100,9 +100,17 @@ export default function WorkspacePage() {
   }, [showToast]);
 
   useEffect(() => {
-    if (!conversationId) return undefined;
-
     const requestId = ++latestConversationRequestRef.current;
+    setMessages([]);
+    setActiveCitations([]);
+    setActiveCitationId(null);
+
+    if (!conversationId) {
+      setIsLoadingMessages(false);
+      return undefined;
+    }
+
+    setIsLoadingMessages(true);
 
     getConversationMessages(conversationId)
       .then((res) => {
