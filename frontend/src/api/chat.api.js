@@ -14,7 +14,7 @@ export const sendChatMessage = async ({ question, conversationId, topK = 8 }) =>
       top_k: topK,
     },
     {
-      timeout: 120000,
+      timeout: 180000,
     }
   );
   return response.data;

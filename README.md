@@ -2,6 +2,82 @@
 
 ResearchPILOT is a full-stack, AI-powered research assistant that enables users to upload research papers, explore document content, and ask context-aware questions using Retrieval-Augmented Generation (RAG).
 
+## Production deployment configuration
+
+The browser uses Vercel's same-origin `/api` rewrite to Express. Express calls
+the private AI service with `X-Internal-API-Key`; do not add AI credentials to
+Vercel. This avoids relying on third-party cookie support.
+
+Set this variable in Vercel for the frontend project:
+
+```env
+VITE_API_URL=/api
+```
+
+Set these variables in the Render backend service, preserving the existing
+database, JWT, Cloudinary, and shared internal key values:
+
+```env
+NODE_ENV=production
+CLIENT_URL=https://frontend-two-pink-64.vercel.app
+AI_SERVICE_URL=https://research-pilot-3.onrender.com
+AI_SERVICE_TIMEOUT=180000
+AI_SERVICE_API_KEY=<same secret configured on AI service>
+MONGODB_URI=<existing MongoDB Atlas URI>
+DB_NAME=<existing database name>
+JWT_ACCESS_SECRET=<existing 128-character hex secret>
+JWT_ACCESS_EXPIRY=15m
+JWT_ISSUER=researchai
+JWT_AUDIENCE=researchai-client
+REFRESH_TOKEN_EXPIRY_DAYS=7
+CLOUDINARY_CLOUD_NAME=<existing value>
+CLOUDINARY_API_KEY=<existing value>
+CLOUDINARY_API_SECRET=<existing value>
+CHAT_HISTORY_LIMIT=8
+CHAT_HISTORY_MAX_CHARS=6000
+```
+
+Set these variables in the Render AI service. Keep `AI_SERVICE_API_KEY`
+identical to the backend value and retain the existing Qdrant/OpenRouter secrets:
+
+```env
+APP_NAME=ResearchAI
+APP_VERSION=1.0.0
+AI_SERVICE_API_KEY=<same secret configured on backend>
+QDRANT_URL=<existing Qdrant Cloud URL>
+QDRANT_API_KEY=<existing Qdrant Cloud key>
+QDRANT_COLLECTION=research_documents
+QDRANT_TIMEOUT_SECONDS=30
+QDRANT_EMBEDDING_MODEL=sentence-transformers/all-minilm-l6-v2
+EMBEDDING_MODEL=sentence-transformers/all-minilm-l6-v2
+EMBEDDING_DIMENSION=384
+OPENROUTER_API_KEY=<existing OpenRouter key>
+LLM_MODEL=openrouter/free
+LLM_MAX_TOKENS=3584
+QUERY_REWRITE_MAX_TOKENS=640
+LLM_TIMEOUT_SECONDS=45
+LLM_OVERALL_DEADLINE_SECONDS=75
+CHAT_HISTORY_LIMIT=8
+CHAT_HISTORY_MAX_CHARS=6000
+CHUNK_SIZE=500
+CHUNK_OVERLAP=50
+TOP_K=8
+HYBRID_TOP_K=20
+RETRIEVAL_MODE=hybrid
+RRF_K=60
+SCORE_THRESHOLD=0.25
+```
+
+Preserve the AI service start command:
+
+```bash
+python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1
+```
+
+Local development keeps Vite at `http://localhost:5173`, Express at
+`http://localhost:5001`, and FastAPI at `http://127.0.0.1:8000`. Service `.env`
+files stay untracked; `.env.example` files are safe templates.
+
 The application combines semantic search, vector embeddings, large language models, secure authentication, and cloud-based document management into a unified research workspace.
 
 ## Features

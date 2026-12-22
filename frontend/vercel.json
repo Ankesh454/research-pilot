@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://research-pilot-1-wr23.onrender.com/api/:path*"
+    }
+  ]
+}

@@ -18,12 +18,20 @@ import conversationRoutes from "./routes/conversation.routes.js";
 
 const app = express();
 
+// Render terminates TLS at its proxy; trust forwarded protocol for secure cookies.
+if (env.NODE_ENV === "production") {
+    app.set("trust proxy", 1);
+}
+
 
 app.use(helmet());
 
 app.use(cors({
-    origin: env.CLIENT_URL,
-    credentials: true
+    origin: new URL(env.CLIENT_URL).origin,
+    credentials: true,
+    methods: ["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization", "X-Request-Id"],
+    optionsSuccessStatus: 204
 }));
 
 app.use(express.json({ limit: "1mb" }));

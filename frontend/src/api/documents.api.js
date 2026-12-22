@@ -10,7 +10,7 @@ export const uploadDocument = async (file, onUploadProgress) => {
   formData.append("pdf", file);
 
   const response = await api.post("/documents/upload", formData, {
-    timeout: 120000,
+    timeout: 180000,
     headers: {
       "Content-Type": "multipart/form-data",
     },

@@ -7,7 +7,6 @@ import {
     disconnectDB
 } from "./config/database.js";
 
-
 let server;
 let shuttingDown = false;
 
