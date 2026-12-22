@@ -1,46 +1,55 @@
-from sentence_transformers import SentenceTransformer
+import logging
+from qdrant_client.http import models
 from app.config import config
 
+logger = logging.getLogger(__name__)
+
+
+def _normalize_qdrant_model_name(model_name: str) -> str:
+    """Map legacy local SentenceTransformer names to Qdrant Cloud Inference IDs."""
+    raw = (model_name or "").strip().lower()
+    if raw in (
+        "all-minilm-l6-v2",
+        "sentence-transformers/all-minilm-l6-v2",
+    ):
+        return "sentence-transformers/all-minilm-l6-v2"
+    return (model_name or "").strip()
+
+
 class EmbeddingManager:
-    def __init__(self,model_name=config.EMBEDDING_MODEL):
-        self.model_name = model_name
+    """
+    Lightweight embedding manager backed by Qdrant Cloud Inference.
+    Generates zero local PyTorch/SentenceTransformers memory overhead.
+    """
 
-        print(f"Loading embedding model: {self.model_name}")
+    def __init__(
+        self,
+        model_name: str = config.QDRANT_EMBEDDING_MODEL,
+        dimension: int = config.EMBEDDING_DIMENSION,
+    ):
+        self.model_name = _normalize_qdrant_model_name(model_name)
+        self.dimension = int(dimension)
+        self.uses_cloud_inference = True
 
-        self.model = SentenceTransformer(
-            self.model_name
+        logger.info(
+            "EmbeddingManager configured for Qdrant Cloud Inference (model=%s, dim=%d)",
+            self.model_name,
+            self.dimension,
         )
-        self.dimension = (
-            self.model.get_sentence_embedding_dimension()
-        )
 
-        print(f"Embedding dimensions: {self.dimension}")
-
-    def generate_embeddings(self,texts: list[str]):
+    def generate_embeddings(self, texts: list[str]) -> list[models.Document]:
+        """Return Qdrant Inference Document descriptors for batch server-side embedding."""
         if not texts:
             raise ValueError("No texts provided")
 
-        embeddings = self.model.encode(
-            texts,
-            batch_size=32,
-            show_progress_bar=True,
-            convert_to_numpy=True,
-            normalize_embeddings=True
-        )
+        return [
+            models.Document(text=text, model=self.model_name)
+            for text in texts
+        ]
 
-        print(f"Embedding shape: {embeddings.shape}")
-
-        return embeddings
-
-    def generate_query_embedding(self, query: str):
-
-        if not query.strip():
+    def generate_query_embedding(self, query: str) -> models.Document:
+        """Return a Qdrant Inference Document descriptor for query embedding."""
+        if not query or not query.strip():
             raise ValueError("Query cannot be empty")
 
-        embedding = self.model.encode(
-            query,
-            convert_to_numpy=True,
-            normalize_embeddings=True
-        )
-
-        return embedding
+        return models.Document(text=query.strip(), model=self.model_name)

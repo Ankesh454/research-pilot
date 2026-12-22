@@ -1,6 +1,5 @@
 import logging
 import uuid
-import numpy as np
 
 from qdrant_client import QdrantClient
 from qdrant_client.http import models
@@ -44,6 +43,7 @@ class VectorStoreManager:
             url=self.qdrant_url,
             api_key=self.qdrant_api_key,
             timeout=self.timeout,
+            cloud_inference=True,
         )
 
         exists = self.client.collection_exists(self.collection_name)
@@ -184,11 +184,12 @@ class VectorStoreManager:
             payload["content"] = document.page_content
 
             point_id = self._generate_id(document)
-            vector = (
-                embedding.tolist()
-                if hasattr(embedding, "tolist")
-                else list(embedding)
-            )
+            if isinstance(embedding, models.Document):
+                vector = embedding
+            elif hasattr(embedding, "tolist"):
+                vector = embedding.tolist()
+            else:
+                vector = list(embedding)
 
             points.append(
                 models.PointStruct(
@@ -231,11 +232,12 @@ class VectorStoreManager:
             document_ids=document_ids,
         )
 
-        vector = (
-            query_embedding.tolist()
-            if hasattr(query_embedding, "tolist")
-            else list(query_embedding)
-        )
+        if isinstance(query_embedding, models.Document):
+            vector = query_embedding
+        elif hasattr(query_embedding, "tolist"):
+            vector = query_embedding.tolist()
+        else:
+            vector = list(query_embedding)
 
         response = self.client.query_points(
             collection_name=self.collection_name,
@@ -324,43 +326,6 @@ class VectorStoreManager:
             offset = next_offset
 
         return chunks
-
-    def get_chunk_embeddings(
-        self,
-        chunk_ids: list[str],
-        user_id: str,
-        document_ids: list[str],
-    ) -> dict:
-        """Retrieve vectors for specific chunk IDs while enforcing ownership."""
-        if not chunk_ids or not user_id or not document_ids:
-            return {}
-
-        target_user = user_id.strip().lower()
-        allowed_docs = {
-            doc_id.strip().lower()
-            for doc_id in document_ids
-            if isinstance(doc_id, str) and doc_id.strip()
-        }
-
-        points = self.client.retrieve(
-            collection_name=self.collection_name,
-            ids=chunk_ids,
-            with_payload=True,
-            with_vectors=True,
-        )
-
-        result = {}
-        for point in points:
-            payload = point.payload or {}
-            if (
-                str(payload.get("user_id", "")).lower() != target_user
-                or str(payload.get("document_id", "")).lower() not in allowed_docs
-            ):
-                continue
-            if point.vector is not None:
-                result[str(point.id)] = np.asarray(point.vector, dtype=np.float32)
-
-        return result
 
     def count(self) -> int:
         response = self.client.count(

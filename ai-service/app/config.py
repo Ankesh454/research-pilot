@@ -33,9 +33,17 @@ class Config:
 
     CHAT_HISTORY_MAX_CHARS = int(os.getenv("CHAT_HISTORY_MAX_CHARS", "6000"))
 
+    # Qdrant Cloud Inference model (free tier, 384 dims, COSINE)
+    QDRANT_EMBEDDING_MODEL = os.getenv(
+        "QDRANT_EMBEDDING_MODEL",
+        "sentence-transformers/all-minilm-l6-v2"
+    ).strip()
+
+    EMBEDDING_DIMENSION = int(os.getenv("EMBEDDING_DIMENSION", "384"))
+
     EMBEDDING_MODEL = os.getenv(
         "EMBEDDING_MODEL",
-        "all-MiniLM-L6-v2"
+        QDRANT_EMBEDDING_MODEL
     )
 
     CHUNK_SIZE = int(os.getenv("CHUNK_SIZE", "500"))
@@ -73,18 +81,13 @@ class Config:
     AI_SERVICE_API_KEY = os.getenv("AI_SERVICE_API_KEY")
 
 
-    RERANKER_MODEL = os.getenv(
-        "RERANKER_MODEL",
-        "cross-encoder/ms-marco-MiniLM-L-6-v2"
-    )
-
     HYBRID_TOP_K = int(
         os.getenv("HYBRID_TOP_K", "20")
     )
 
     RETRIEVAL_MODE = os.getenv(
         "RETRIEVAL_MODE",
-        "advanced"
+        "hybrid"
     ).strip().lower()
 
     RRF_K = int(

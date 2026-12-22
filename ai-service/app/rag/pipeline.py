@@ -11,9 +11,6 @@ from app.rag.query_rewriter import QueryRewriter
 
 from app.rag.bm25_retriever import BM25Retriever
 from app.rag.hybrid_retriever import HybridRetriever
-from app.rag.reranker import Reranker
-
-import numpy as np
 
 from app.rag.prompts import (
     SYSTEM_PROMPT,
@@ -212,10 +209,9 @@ class RAGPipeline:
         return normalized_chunks
 
     def get_reranker(self):
-        if self.reranker is None:
-            self.reranker = Reranker()
-
-        return self.reranker
+        # Keep the API's advanced mode compatible without loading a local
+        # CrossEncoder model into the constrained Render process.
+        return None
 
     def retrieve_chunks(
         self,
@@ -264,8 +260,10 @@ class RAGPipeline:
         if mode == "hybrid":
             return chunks[:top_k]
 
-        # Advanced RAG
+        # Advanced mode retains hybrid retrieval without a local model reranker.
         reranker = self.get_reranker()
+        if reranker is None:
+            return chunks[:top_k]
 
         return reranker.rerank(
             query=question,
@@ -283,32 +281,6 @@ class RAGPipeline:
         if not chunks:
             return []
 
-        # Find BM25-only chunks
-        missing_ids = [
-            chunk["chunk_id"]
-            for chunk in chunks
-            if "similarity_score" not in chunk
-        ]
-
-        stored_embeddings = {}
-        query_embedding = None
-
-        # Calculate cosine similarity only when needed
-        if missing_ids:
-
-            stored_embeddings = (
-                self.vector_store.get_chunk_embeddings(
-                    chunk_ids=missing_ids,
-                    user_id=user_id,
-                    document_ids=document_ids
-                )
-            )
-
-            query_embedding = (
-                self.embedding_manager
-                .generate_query_embedding(query)
-            )
-
         normalized_chunks = []
 
         for chunk in chunks:
@@ -318,26 +290,11 @@ class RAGPipeline:
             similarity = chunk.get("similarity_score")
 
             if similarity is None:
-
-                embedding = stored_embeddings.get(
-                    chunk_id
-                )
-
-                if embedding is None:
-                    logger.warning(
-                        "Missing authorized embedding for chunk %s",
-                        chunk_id
-                    )
-                    continue
-
-                similarity = float(
-                    np.dot(query_embedding, embedding)
-                )
+                # BM25-only chunks have no dense score.
+                similarity = 0.0
 
             # Keep cosine similarity within valid range
-            similarity = float(
-                np.clip(similarity, -1.0, 1.0)
-            )
+            similarity = max(-1.0, min(float(similarity), 1.0))
 
             normalized_chunks.append({
                 **chunk,

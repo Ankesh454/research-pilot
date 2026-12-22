@@ -1,6 +1,6 @@
 from pathlib import Path
 from langchain_core.documents import Document
-from langchain_community.document_loaders import PyPDFLoader
+from pypdf import PdfReader
 from app.config import config
 
 class DocumentLoader:
@@ -25,20 +25,18 @@ class DocumentLoader:
         if file_path.suffix.lower() != ".pdf":
             raise ValueError("Only PDF files are supported")
 
-        loader = PyPDFLoader(
-            str(file_path),
-            mode="page"
-        )
-
-        documents = loader.load()
-
-        for doc in documents:
-
-            doc.metadata["file_name"] = file_path.name
-
-            doc.metadata["page_number"] = (
-                doc.metadata.get("page", 0) + 1
-            )
+        reader = PdfReader(str(file_path))
+        documents = []
+        for page_number, page in enumerate(reader.pages, start=1):
+            documents.append(Document(
+                page_content=page.extract_text() or "",
+                metadata={
+                    "file_name": file_path.name,
+                    "page": page_number - 1,
+                    "page_number": page_number,
+                    "source": str(file_path),
+                },
+            ))
 
         print(f"Loaded PDF: {file_path.name}")
         print(f"Total pages: {len(documents)}")
