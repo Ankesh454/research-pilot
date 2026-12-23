@@ -56,7 +56,7 @@ export default function LoginPage() {
   const handleSubmit = async (event) => {
     event.preventDefault();
     setFormError("");
-    if (!validate() || isSubmitting) return;
+    if (authLoading || !validate() || isSubmitting) return;
 
     setIsSubmitting(true);
     try {
@@ -194,7 +194,7 @@ export default function LoginPage() {
                 if (errors.email) setErrors((prev) => ({ ...prev, email: "" }));
               }}
               error={errors.email}
-              disabled={isSubmitting}
+              disabled={isSubmitting || authLoading}
             />
 
             <Input
@@ -209,7 +209,7 @@ export default function LoginPage() {
                 if (errors.password) setErrors((prev) => ({ ...prev, password: "" }));
               }}
               error={errors.password}
-              disabled={isSubmitting}
+              disabled={isSubmitting || authLoading}
               rightElement={
                 <button
                   type="button"
@@ -226,7 +226,7 @@ export default function LoginPage() {
               }
             />
 
-            <Button type="submit" className="mt-2 w-full" size="lg" isLoading={isSubmitting}>
+            <Button type="submit" className="mt-2 w-full" size="lg" isLoading={isSubmitting || authLoading}>
               {isSubmitting ? "Signing in..." : "Sign in"}
             </Button>
           </form>

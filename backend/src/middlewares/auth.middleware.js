@@ -7,6 +7,17 @@ import ApiError from "../utils/ApiError.js";
 import asyncHandler from "../utils/asyncHandler.js";
 
 import { verifyAccessToken } from "../utils/token.js";
+import { env } from "../config/env.js";
+
+const logVerification = (req, status, reason = undefined) => {
+    if (!env.AUTH_DIAGNOSTICS) return;
+    console.info("[auth] verification", {
+        status,
+        reason,
+        accessCookiePresent: Boolean(req.cookies?.accessToken),
+        origin: req.get("Origin") || null
+    });
+};
 
 
 export const authenticate = asyncHandler(
@@ -15,6 +26,7 @@ export const authenticate = asyncHandler(
         const token = req.cookies?.accessToken;
 
         if (!token) {
+            logVerification(req, 401, "access-cookie-missing");
 
             throw new ApiError(
                 401,
@@ -30,6 +42,7 @@ export const authenticate = asyncHandler(
             decoded = verifyAccessToken(token);
 
         } catch (error) {
+            logVerification(req, 401, "access-token-invalid");
 
             throw new ApiError(
                 401,
@@ -55,6 +68,7 @@ export const authenticate = asyncHandler(
         );
 
         if (!user) {
+            logVerification(req, 401, "user-unavailable");
 
             throw new ApiError(
                 401,
@@ -70,6 +84,8 @@ export const authenticate = asyncHandler(
             role: user.role,
             isEmailVerified: user.isEmailVerified
         };
+
+        logVerification(req, 200);
 
         next();
 

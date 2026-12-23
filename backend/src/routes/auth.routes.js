@@ -3,6 +3,7 @@ import { Router } from "express";
 import {
     register,
     login,
+    refresh,
     getMe,
     logout
 } from "../controllers/auth.controller.js";
@@ -37,6 +38,7 @@ router.post(
 );
 
 router.get("/me", authenticate, getMe);
+router.post("/refresh", authLimiter, refresh);
 router.post("/logout", logout);
 
 export default router;

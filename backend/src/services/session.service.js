@@ -45,6 +45,10 @@ export const createSession = async (
 
 export const rotateSession = async (refreshToken) => {
 
+    if (typeof refreshToken !== "string" || refreshToken.length < 32) {
+        throw new ApiError(401, "Invalid or expired refresh token");
+    }
+
     const tokenHash = hashRefreshToken(refreshToken);
 
     const transaction = await mongoose.startSession();
@@ -125,7 +129,16 @@ export const rotateSession = async (refreshToken) => {
                 return {
                     status: "success",
                     accessToken,
-                    refreshToken: newRefreshToken
+                    refreshToken: newRefreshToken,
+                    expiresAt: session.expiresAt,
+                    user: {
+                        id: user._id.toString(),
+                        name: user.name,
+                        email: user.email,
+                        role: user.role,
+                        isEmailVerified: user.isEmailVerified,
+                        createdAt: user.createdAt
+                    }
                 };
             }
         );
@@ -140,7 +153,9 @@ export const rotateSession = async (refreshToken) => {
 
         return {
             accessToken: result.accessToken,
-            refreshToken: result.refreshToken
+            refreshToken: result.refreshToken,
+            expiresAt: result.expiresAt,
+            user: result.user
         };
 
     } finally {
@@ -148,4 +163,12 @@ export const rotateSession = async (refreshToken) => {
         await transaction.endSession();
 
     }
+};
+
+export const revokeSession = async (refreshToken) => {
+    if (!refreshToken) return;
+    await Session.updateOne(
+        { tokenHash: hashRefreshToken(refreshToken), revokedAt: null },
+        { $set: { revokedAt: new Date() } }
+    );
 };

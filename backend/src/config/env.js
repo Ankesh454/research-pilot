@@ -66,6 +66,8 @@ const envSchema = z.object({
     .max(30)
     .default(7),
 
+    AUTH_DIAGNOSTICS: z.enum(["true", "false"]).default("false").transform((value) => value === "true"),
+
 });
 
 const result = envSchema.safeParse(process.env);
