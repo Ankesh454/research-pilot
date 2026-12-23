@@ -15,6 +15,12 @@ const refreshCookieOptions = {
     path: "/api/auth"
 };
 
+const clearCookiePaths = (res, name, options, paths) => {
+    for (const path of paths) {
+        res.clearCookie(name, { ...options, path });
+    }
+};
+
 
 export const setAccessTokenCookie = (res, token) => {
     res.cookie("accessToken", token, {
@@ -32,9 +38,10 @@ export const setRefreshTokenCookie = (res, token, expiresAt) => {
 };
 
 export const clearAccessTokenCookie = (res) => {
-    res.clearCookie("accessToken", cookieOptions);
+    clearCookiePaths(res, "accessToken", cookieOptions, ["/", "/api"]);
 };
 
 export const clearRefreshTokenCookie = (res) => {
-    res.clearCookie("refreshToken", refreshCookieOptions);
+    // Clear the current scoped cookie and host-only variants from older builds.
+    clearCookiePaths(res, "refreshToken", refreshCookieOptions, ["/api/auth", "/api", "/"]);
 };

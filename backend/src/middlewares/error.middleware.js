@@ -1,5 +1,7 @@
 import ApiError from "../utils/ApiError.js";
 import multer from "multer";
+import { env } from "../config/env.js";
+import { clearRefreshTokenCookie } from "../utils/cookie.js";
 export const errorHandler = (
     error,
     req,
@@ -7,11 +9,29 @@ export const errorHandler = (
     next
 ) => {
 
+    const requestPath = req.originalUrl?.split("?")[0] || req.path;
+
     if (res.headersSent) {
         return next(error);
     }
 
     if (error instanceof ApiError) {
+
+        if (requestPath === "/api/auth/refresh" && error.statusCode === 401) {
+            clearRefreshTokenCookie(res);
+        }
+
+        if (env.AUTH_DIAGNOSTICS && requestPath.startsWith("/api/auth/")) {
+            console.info("[auth] request-failed", {
+                endpoint: requestPath,
+                method: req.method,
+                status: error.statusCode,
+                errorType: error.name,
+                refreshCookiePresent: Boolean(req.cookies?.refreshToken),
+                accessCookiePresent: Boolean(req.cookies?.accessToken),
+                origin: req.get("Origin") || null
+            });
+        }
 
         return res.status(error.statusCode).json({
             success: false,

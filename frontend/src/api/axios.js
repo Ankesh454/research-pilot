@@ -1,11 +1,13 @@
 import axios from "axios";
+import { shouldRefreshAfterUnauthorized } from "./authRetryPolicy";
+import { createSingleFlight } from "./singleFlight";
 
 const configuredApiUrl = import.meta.env.VITE_API_URL ||
   (import.meta.env.PROD ? "/api" : "http://localhost:5001");
 const API_BASE_URL = `${configuredApiUrl.replace(/\/+$/, "").replace(/\/api$/i, "")}/api`;
 
 let unauthorizedHandler = null;
-let refreshPromise = null;
+const runRefreshSingleFlight = createSingleFlight();
 
 export const setUnauthorizedHandler = (handler) => {
   unauthorizedHandler = handler;
@@ -27,9 +29,6 @@ const authDiagnostic = (event, details) => {
   }
 };
 
-const excludedFromRefresh = (url = "") =>
-  /\/auth\/(login|register|logout|refresh)(?:\?|$)/i.test(url);
-
 api.interceptors.response.use(
   (response) => {
     const url = response.config?.url || "";
@@ -43,14 +42,12 @@ api.interceptors.response.use(
     const url = config?.url || "";
     const status = error.response?.status;
 
-    if (status === 401 && !config?._skipAuthRefresh && !config?._authRetry && !excludedFromRefresh(url)) {
+    if (status === 401 && config && !config._skipAuthRefresh && !config._authRetry && shouldRefreshAfterUnauthorized(url)) {
       config._authRetry = true;
       try {
-        if (!refreshPromise) {
-          refreshPromise = api.post("/auth/refresh", {}, { _skipAuthRefresh: true })
-            .finally(() => { refreshPromise = null; });
-        }
-        await refreshPromise;
+        await runRefreshSingleFlight(() =>
+          api.post("/auth/refresh", {}, { _skipAuthRefresh: true })
+        );
         return api(config);
       } catch (refreshError) {
         const refreshStatus = refreshError.response?.status;

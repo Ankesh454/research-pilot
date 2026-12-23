@@ -42,7 +42,9 @@ export const authenticate = asyncHandler(
             decoded = verifyAccessToken(token);
 
         } catch (error) {
-            logVerification(req, 401, "access-token-invalid");
+            logVerification(req, 401, error.name === "TokenExpiredError"
+                ? "access-token-expired"
+                : "access-token-invalid");
 
             throw new ApiError(
                 401,

@@ -37,6 +37,17 @@ const sessionSchema = new mongoose.Schema({
         default: null
     },
 
+    replacedAt: {
+        type: Date,
+        default: null
+    },
+
+    replacementTokenHash: {
+        type: String,
+        default: null,
+        select: false
+    },
+
     lastUsedAt: {
         type: Date,
         default: Date.now
