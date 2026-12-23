@@ -15,7 +15,7 @@ export default function SuggestedQuestions({ onSelect, disabled = false }) {
           type="button"
           disabled={disabled}
           onClick={() => onSelect?.(prompt)}
-          className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2 text-[13.5px] font-medium text-[var(--text-secondary)] transition-all duration-150 hover:border-[var(--border-strong)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)] disabled:cursor-not-allowed disabled:opacity-45"
+          className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-[12.5px] font-medium leading-snug text-[var(--text-secondary)] transition-all duration-150 hover:border-[var(--border-strong)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)] disabled:cursor-not-allowed disabled:opacity-45 sm:px-4 sm:py-2 sm:text-[13.5px]"
         >
           {prompt}
         </button>

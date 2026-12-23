@@ -159,7 +159,7 @@ export default function ChatPanel({
               ? "Attach a PDF or select papers in Sources, then ask anything..."
               : "Ask anything about your research papers..."
           }
-          className="max-h-48 w-full resize-none bg-transparent px-1.5 py-1 text-[15.5px] leading-relaxed text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none disabled:opacity-60"
+          className="max-h-48 w-full resize-none bg-transparent px-1.5 py-1 text-[16px] leading-relaxed text-[var(--text-primary)] placeholder-[var(--text-muted)] sm:text-[15.5px] focus:outline-none disabled:opacity-60"
         />
 
         <div className="mt-2.5 flex items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-2.5">
@@ -222,7 +222,7 @@ export default function ChatPanel({
       }}
       onDragLeave={() => setIsDraggingFile(false)}
       onDrop={handleDrop}
-      className="relative flex min-w-0 flex-1 flex-col bg-[var(--bg-primary)]"
+      className="relative flex min-h-0 min-w-0 flex-1 flex-col bg-[var(--bg-primary)]"
     >
       {isDraggingFile && (
         <div className="pointer-events-none fixed inset-0 z-40 flex items-center justify-center bg-black/45 backdrop-blur-xs">
@@ -273,7 +273,7 @@ export default function ChatPanel({
 
       {/* Main Content */}
       {isLoadingMessages ? (
-        <div className="flex-1 overflow-y-auto px-4 py-8 sm:px-8">
+        <div className="min-h-0 flex-1 overflow-y-auto px-4 py-8 sm:px-8">
           <div className="mx-auto max-w-3xl space-y-5">
             <div className="flex justify-end">
               <Skeleton className="h-11 w-64 rounded-2xl" />
@@ -286,38 +286,41 @@ export default function ChatPanel({
         </div>
       ) : messages.length === 0 ? (
         /* Editorial Welcome Screen (no floating orb, no heavy glow) */
-        <div className="flex flex-1 flex-col items-center justify-center overflow-y-auto px-4 py-10 sm:px-8">
-          <div className="animate-fade-in-up flex w-full max-w-3xl flex-col items-center text-center">
-            <h2 className="font-serif-display text-[44px] leading-[1.06] text-[var(--text-primary)] sm:text-[58px]">
-              Your next discovery starts here.
-            </h2>
-            <p className="mt-3 max-w-xl text-[16px] leading-relaxed text-[var(--text-secondary)]">
-              Upload your PDFs, select documents, and ask questions grounded directly in your sources.
-            </p>
+        <div className="flex min-h-0 flex-1 flex-col px-4 sm:px-8">
+          <div className="flex min-h-0 flex-1 flex-col items-center justify-center overflow-y-auto py-5 sm:py-8">
+            <div className="animate-fade-in-up flex w-full max-w-3xl shrink-0 flex-col items-center text-center">
+              <h2 className="font-serif-display text-[clamp(30px,8vw,44px)] leading-[1.06] text-[var(--text-primary)] sm:text-[58px]">
+                Your next discovery starts here.
+              </h2>
+              <p className="mt-2 max-w-xl text-[14px] leading-relaxed text-[var(--text-secondary)] sm:mt-3 sm:text-[16px]">
+                Upload your PDFs, select documents, and ask questions grounded directly in your sources.
+              </p>
 
-            {uploadState && (
-              <div className="mt-6 w-full text-left">
-                <UploadedDocumentCard
-                  uploadState={uploadState}
-                  onRetry={onRetryUpload}
-                  onDismiss={onDismissUploadCard}
+              {uploadState && (
+                <div className="mt-4 w-full text-left">
+                  <UploadedDocumentCard
+                    uploadState={uploadState}
+                    onRetry={onRetryUpload}
+                    onDismiss={onDismissUploadCard}
+                  />
+                </div>
+              )}
+
+              <div className="mt-4 w-full sm:mt-6">
+                <SuggestedQuestions
+                  onSelect={handleSuggestionClick}
+                  disabled={isSending || isUploadingOrIndexing}
                 />
               </div>
-            )}
-
-            <div className="mt-8 w-full text-left">{renderComposer(true)}</div>
-
-            <div className="mt-5 w-full">
-              <SuggestedQuestions
-                onSelect={handleSuggestionClick}
-                disabled={isSending || isUploadingOrIndexing}
-              />
             </div>
+          </div>
+          <div className="shrink-0 border-t border-[var(--border-subtle)] bg-[var(--bg-primary)] px-0 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:border-t-0 sm:py-4">
+            <div className="mx-auto max-w-3xl">{renderComposer(false)}</div>
           </div>
         </div>
       ) : (
         <>
-          <div className="flex-1 overflow-y-auto px-4 py-7 sm:px-8">
+          <div className="min-h-0 flex-1 overflow-y-auto px-4 py-7 sm:px-8">
             <div className="mx-auto max-w-3xl space-y-6">
               {uploadState && (
                 <UploadedDocumentCard
@@ -396,7 +399,7 @@ export default function ChatPanel({
             </div>
           </div>
 
-          <div className="shrink-0 border-t border-[var(--border-subtle)] bg-[var(--bg-primary)] px-4 py-4 sm:px-8">
+          <div className="shrink-0 border-t border-[var(--border-subtle)] bg-[var(--bg-primary)] px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:px-8 sm:py-4">
             <div className="mx-auto max-w-3xl">{renderComposer(false)}</div>
           </div>
         </>
